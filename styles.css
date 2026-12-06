@@ -10,50 +10,53 @@
   --desk-shadow: rgba(66, 46, 26, 0.28);
   --desk-shadow-deep: rgba(44, 29, 15, 0.36);
 
-  /* Envelope heavy cotton cardstock */
-  --env-front: #fbf7ef;
-  --env-pocket: #f5ede0;
-  --env-side-left: #eee5d5;
-  --env-side-right: #e8decb;
-  --env-back: #e4d8c3;
-  --env-flap: #fcf8f1;
+  /* Authentic warm unbleached cotton envelope cardstock (lit from upper-left window) */
+  --env-front: #ebe1d0;
+  --env-pocket: #e4d8c4;
+  --env-side-left: #e7dcc9;
+  --env-side-right: #dccfb9;
+  --env-back: #d6c7ae;
+  --env-flap: #efe6d7;
+  --env-edge: #c4b297;
 
-  /* Antique crosshatch envelope lining */
-  --lining-bg: #decfae;
-  --lining-pattern: rgba(142, 108, 62, 0.24);
+  /* Subtle antique lining inside envelope */
+  --lining-bg: #d9cbb3;
+  --lining-pattern: rgba(132, 102, 66, 0.2);
 
-  /* Gold-accented crimson sealing wax */
-  --wax-bright: #be2131;
-  --wax-mid: #8e121f;
-  --wax-deep: #530710;
-  --wax-spec: rgba(255, 224, 214, 0.36);
+  /* Realistic molded crimson sealing wax */
+  --wax-bright: #a62b38;
+  --wax-mid: #851b27;
+  --wax-deep: #550d16;
+  --wax-lip-light: rgba(235, 160, 158, 0.34);
 
-  --gold-light: #fbf0c8;
-  --gold-mid: #dcb454;
-  --gold-deep: #9c7424;
+  --gold-light: #fbf0d2;
+  --gold-mid: #e6c688;
+  --gold-deep: #b8914f;
 
-  /* Fine cotton letter paper & serif ink */
-  --paper-top: #fffefb;
-  --paper-mid: #fffcf5;
-  --paper-bottom: #faf4e8;
-  --paper-back-top: #f7f1e4;
-  --paper-back-bottom: #ede3d0;
-  --paper-border: #e5d8c0;
-  --paper-accent: #b69257;
-  --ink-primary: #282019;
-  --ink-secondary: #3e332a;
-  --ink-muted: #7c6c5a;
+  /* Real heavy cotton rag letter paper & warm absorbed ink */
+  --paper-top: #f7f1e5;
+  --paper-mid: #f3ecdf;
+  --paper-bottom: #ece3d2;
+  --paper-back-top: #eee6d7;
+  --paper-back-bottom: #e3d8c5;
+  --paper-border: #d9cbb4;
+  --paper-accent: #ad8d5c;
+  --ink-primary: #2a211a;
+  --ink-secondary: #3c3128;
+  --ink-muted: #766654;
+
+  /* Fine cotton paper fiber grain texture (SVG noise) */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.24'/%3E%3C/svg%3E");
 
   /* Responsive envelope geometry */
-  --env-w: min(440px, 88vw);
-  --env-h: calc(var(--env-w) * 0.64);
+  --env-w: min(430px, 86vw);
+  --env-h: calc(var(--env-w) * 0.63);
   --tilt-x: 0deg;
   --tilt-y: 0deg;
 
   /* Typography */
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-body: 'Lora', Georgia, 'Times New Roman', serif;
-  --font-seal: 'Dancing Script', 'Segoe Script', cursive;
 
   /* Motion curves */
   --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
@@ -219,12 +222,12 @@ body {
 /* Grounded directional shadow cast right-and-down from the morning window light */
 .envelope__table-shadow {
   position: absolute;
-  inset: 6px 2px -4px 4px;
-  border-radius: 6px;
-  background: rgba(54, 36, 18, 0.44);
-  filter: blur(9px);
-  transform: translate3d(10px, 12px, 0) rotateX(38deg) rotateZ(-8deg) scale(0.93);
-  opacity: 0.72;
+  inset: 4px 0 -4px 4px;
+  border-radius: 5px;
+  background: rgba(56, 36, 16, 0.42);
+  filter: blur(11px);
+  transform: translate3d(12px, 11px, 0) rotateX(38deg) rotateZ(-8deg) scale(0.93);
+  opacity: 0.7;
   pointer-events: none;
   will-change: transform, opacity;
   transition:
@@ -233,17 +236,42 @@ body {
     filter 0.72s var(--ease-paper);
 }
 
-.stage[data-state='closed'] .envelope-wrapper:hover .envelope__table-shadow {
-  transform: translate3d(16px, 22px, 0) rotateX(34deg) rotateZ(-7deg) scale(0.91);
-  opacity: 0.52;
-  filter: blur(15px);
+/* Razor-tight ambient occlusion contact shadow grounding paper directly onto oak */
+.envelope__contact-ao {
+  position: absolute;
+  inset: 1px -1px -2px 1px;
+  border-radius: 4px;
+  background: rgba(34, 20, 8, 0.62);
+  filter: blur(2.5px);
+  transform: translate3d(2px, 3px, 0) rotateX(38deg) rotateZ(-8deg) scale(0.922);
+  opacity: 0.85;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition:
+    transform 0.55s var(--ease-paper),
+    opacity 0.42s var(--ease-paper);
 }
 
-/* As Daniel picks the envelope up off the oak table, the shadow drops away below */
+.stage[data-state='closed'] .envelope-wrapper:hover .envelope__table-shadow {
+  transform: translate3d(18px, 22px, 0) rotateX(34deg) rotateZ(-7deg) scale(0.91);
+  opacity: 0.5;
+  filter: blur(16px);
+}
+
+.stage[data-state='closed'] .envelope-wrapper:hover .envelope__contact-ao {
+  opacity: 0.16;
+  transform: translate3d(4px, 8px, 0) rotateX(34deg) rotateZ(-7deg) scale(0.91);
+}
+
+/* As Daniel picks the envelope up off the oak table, AO vanishes and cast shadow drops */
 .envelope-wrapper.is-picked-up .envelope__table-shadow {
-  transform: translate3d(26px, 52px, 0) rotateX(36deg) rotateZ(-6deg) scale(0.84);
-  opacity: 0.24;
-  filter: blur(24px);
+  transform: translate3d(28px, 54px, 0) rotateX(36deg) rotateZ(-6deg) scale(0.84);
+  opacity: 0.22;
+  filter: blur(26px);
+}
+
+.envelope-wrapper.is-picked-up .envelope__contact-ao {
+  opacity: 0;
 }
 
 .envelope {
@@ -255,19 +283,24 @@ body {
   transform: translate3d(0, 0, 0) rotateX(calc(38deg + var(--tilt-x))) rotateY(var(--tilt-y)) rotateZ(-8deg) scale(0.92);
   will-change: transform;
   transition: transform 0.72s var(--ease-paper), box-shadow 0.72s var(--ease-paper);
-  border-radius: 4px;
+  border-radius: 3px;
+  /* Physical layered cotton cardstock thickness + grounded contact edge */
   box-shadow:
-    3px 4px 5px rgba(58, 38, 20, 0.3),
-    8px 10px 18px -4px var(--desk-shadow),
-    12px 16px 28px -8px var(--desk-shadow-deep);
+    inset 1px 1px 0 rgba(255, 250, 240, 0.65),
+    1px 1.5px 0 var(--env-edge),
+    2px 3px 0 #b8a487,
+    4px 6px 10px rgba(48, 30, 14, 0.34),
+    10px 14px 24px -6px var(--desk-shadow);
 }
 
 .stage[data-state='closed'] .envelope-wrapper:hover .envelope {
   transform: translate3d(0, -12px, 0) rotateX(calc(28deg + var(--tilt-x))) rotateY(var(--tilt-y)) rotateZ(-5.5deg) scale(0.96);
   box-shadow:
-    6px 10px 12px rgba(58, 38, 20, 0.22),
-    14px 24px 36px -8px var(--desk-shadow),
-    18px 34px 56px -14px var(--desk-shadow-deep);
+    inset 1px 1px 0 rgba(255, 250, 240, 0.7),
+    1px 1.5px 0 var(--env-edge),
+    2px 3px 0 #b8a487,
+    10px 18px 28px -4px var(--desk-shadow),
+    16px 28px 48px -10px var(--desk-shadow-deep);
 }
 
 .stage[data-state='closed'] .envelope-wrapper:active .envelope {
@@ -283,9 +316,11 @@ body {
 .envelope-wrapper.is-picked-up .envelope {
   transform: translate3d(0, -18vh, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.03);
   box-shadow:
-    0 12px 22px rgba(42, 26, 12, 0.2),
-    0 32px 60px -12px rgba(34, 21, 10, 0.34),
-    0 52px 88px -20px rgba(24, 14, 6, 0.36);
+    inset 1px 1px 0 rgba(255, 250, 240, 0.65),
+    1px 1.5px 0 var(--env-edge),
+    0 14px 26px rgba(42, 26, 12, 0.22),
+    0 34px 62px -12px rgba(34, 21, 10, 0.34),
+    0 54px 88px -20px rgba(24, 14, 6, 0.36);
 }
 
 /* Back Plate & Patterned Antique Lining */
@@ -331,11 +366,13 @@ body {
   bottom: 10%;
   height: 78%;
   z-index: 3;
-  background: linear-gradient(180deg, var(--paper-top) 0%, var(--paper-bottom) 100%);
-  border: 1px solid rgba(182, 146, 87, 0.36);
-  border-radius: 3px;
+  background-image:
+    var(--paper-grain),
+    linear-gradient(150deg, var(--paper-top) 0%, var(--paper-bottom) 100%);
+  border: 1px solid rgba(168, 138, 96, 0.4);
+  border-radius: 2px;
   padding: 14px 20px;
-  box-shadow: 0 -3px 14px rgba(66, 47, 29, 0.1);
+  box-shadow: 0 -3px 14px rgba(56, 38, 18, 0.14);
   transform: translate3d(0, 0, 0);
   opacity: 0;
   pointer-events: none;
@@ -389,33 +426,37 @@ body {
   transform: translate3d(0, -48%, 0);
 }
 
-/* Side Inner Folds */
+/* Side Inner Folds with Real Cotton Grain & Directional Morning Light */
 .envelope__side {
   position: absolute;
   inset: 0;
   z-index: 4;
-  border-radius: 5px;
+  border-radius: 3px;
   pointer-events: none;
 }
 
 .envelope__side--left {
-  background: linear-gradient(110deg, var(--env-side-left) 0%, #f5ede0 100%);
+  background-image:
+    var(--paper-grain),
+    linear-gradient(125deg, #f3eadb 0%, var(--env-side-left) 62%, #dfd2bd 100%);
   clip-path: polygon(0 0, 52% 52%, 0 100%);
-  filter: drop-shadow(1px 0 2px rgba(72, 52, 30, 0.08));
+  filter: drop-shadow(1.5px 0 2px rgba(72, 50, 28, 0.14));
 }
 
 .envelope__side--right {
-  background: linear-gradient(250deg, var(--env-side-right) 0%, #f3eadc 100%);
+  background-image:
+    var(--paper-grain),
+    linear-gradient(240deg, #d7c9b2 0%, var(--env-side-right) 58%, #e4d8c4 100%);
   clip-path: polygon(100% 0, 48% 52%, 100% 100%);
-  filter: drop-shadow(-1px 0 2px rgba(72, 52, 30, 0.08));
+  filter: drop-shadow(-1.5px 0 2px rgba(72, 50, 28, 0.14));
 }
 
-/* Front Bottom Pocket & Refined Serif Address */
+/* Front Bottom Pocket with Cotton Texture & Subtle Sunlit Edge */
 .envelope__pocket {
   position: absolute;
   inset: 0;
   z-index: 5;
-  border-radius: 5px;
+  border-radius: 3px;
   overflow: hidden;
   pointer-events: none;
 }
@@ -423,9 +464,11 @@ body {
 .envelope__pocket-fold {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, var(--env-front) 0%, var(--env-pocket) 100%);
+  background-image:
+    var(--paper-grain),
+    linear-gradient(155deg, #eee4d3 0%, var(--env-front) 38%, var(--env-pocket) 76%, #d9cbb3 100%);
   clip-path: polygon(0 100%, 50% 44%, 100% 100%);
-  filter: drop-shadow(0 -2px 5px rgba(76, 54, 30, 0.11));
+  filter: drop-shadow(0 -2px 5px rgba(72, 48, 24, 0.16));
 }
 
 .envelope__pocket-fold::after {
@@ -433,10 +476,10 @@ body {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    to top,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 253, 248, 0.45) 56%,
-    rgba(136, 108, 74, 0.08) 100%
+    132deg,
+    rgba(255, 249, 236, 0.36) 0%,
+    rgba(255, 249, 236, 0) 48%,
+    rgba(92, 68, 40, 0.11) 100%
   );
 }
 
@@ -556,8 +599,10 @@ body {
 }
 
 .envelope__flap-front {
-  background: linear-gradient(180deg, var(--env-flap) 0%, #f3eadc 100%);
-  filter: drop-shadow(0 6px 8px rgba(66, 47, 29, 0.16));
+  background-image:
+    var(--paper-grain),
+    linear-gradient(148deg, #f4ecde 0%, var(--env-flap) 42%, #e1d4be 100%);
+  filter: drop-shadow(3px 5px 6px rgba(68, 46, 22, 0.22));
   transition: filter 0.35s ease;
 }
 
@@ -569,7 +614,13 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.85);
+  border-top: 1px solid rgba(255, 252, 244, 0.88);
+  background: linear-gradient(
+    130deg,
+    rgba(255, 249, 236, 0.32) 0%,
+    transparent 52%,
+    rgba(104, 78, 48, 0.08) 100%
+  );
 }
 
 .envelope__flap-back {
@@ -594,15 +645,15 @@ body {
 }
 
 /* ==========================================================================
-   Gold-Accented Crimson Wax Seal ("J")
+   Realistic Molded Crimson Wax Seal with Sleek Calligraphy "J"
    ========================================================================== */
 
 .wax-seal {
   position: absolute;
   left: 50%;
   top: 53%;
-  width: clamp(58px, 15vw, 72px);
-  height: clamp(58px, 15vw, 72px);
+  width: clamp(58px, 14.5vw, 72px);
+  height: clamp(58px, 14.5vw, 72px);
   transform: translate(-50%, -50%) scale(1);
   z-index: 9;
   display: grid;
@@ -617,24 +668,22 @@ body {
 .wax-seal__rim {
   position: absolute;
   inset: 0;
-  border-radius: 52% 48% 51% 49% / 48% 53% 47% 52%;
+  border-radius: 51% 49% 50% 50% / 49% 51% 49% 51%;
   background: radial-gradient(
-    circle at 32% 26%,
+    circle at 30% 25%,
     var(--wax-bright) 0%,
-    var(--wax-mid) 54%,
+    var(--wax-mid) 56%,
     var(--wax-deep) 100%
   );
-  border: 1px solid rgba(226, 189, 102, 0.45);
   box-shadow:
-    inset 0 2px 5px var(--wax-spec),
-    inset 0 0 0 2px rgba(220, 180, 84, 0.24),
-    inset 0 -4px 7px rgba(38, 3, 8, 0.62),
-    0 6px 14px rgba(56, 16, 16, 0.38),
-    0 2px 4px rgba(56, 16, 16, 0.26);
+    inset 1.5px 2px 4px var(--wax-lip-light),
+    inset -2px -3px 6px rgba(42, 4, 9, 0.62),
+    3px 5px 10px rgba(56, 22, 16, 0.42),
+    1px 2px 3px rgba(56, 22, 16, 0.34);
   overflow: hidden;
 }
 
-/* Subtle metallic gold glint across the crimson wax on hover */
+/* Soft morning-light satin glint across the crimson wax on hover */
 .wax-seal__rim::after {
   content: '';
   position: absolute;
@@ -642,7 +691,7 @@ body {
   background: linear-gradient(
     120deg,
     transparent 36%,
-    rgba(251, 240, 200, 0.32) 50%,
+    rgba(255, 240, 224, 0.24) 50%,
     transparent 64%
   );
   transform: translateX(-110%);
@@ -653,38 +702,35 @@ body {
   transform: translateX(110%);
 }
 
-.wax-seal__ring {
+/* Recessed circular wax impression well (molded crimson lip, like stamped sealing wax) */
+.wax-seal__well {
   position: relative;
-  width: 74%;
-  height: 74%;
+  width: 78%;
+  height: 78%;
   border-radius: 50%;
   display: grid;
   place-items: center;
   background: radial-gradient(
-    circle at 66% 70%,
-    var(--wax-bright) 0%,
-    var(--wax-mid) 58%,
-    var(--wax-deep) 100%
+    circle at 62% 66%,
+    #9f2431 0%,
+    var(--wax-mid) 60%,
+    #63101a 100%
   );
-  border: 1.5px solid rgba(232, 196, 108, 0.8);
   box-shadow:
-    inset 0 2px 5px rgba(38, 3, 8, 0.56),
-    inset 0 0 0 2.5px rgba(142, 18, 31, 0.7),
-    inset 0 0 0 3.2px rgba(232, 196, 108, 0.32),
-    0 1px 2px rgba(251, 240, 200, 0.28);
+    inset 1.5px 2px 4px rgba(46, 5, 10, 0.62),
+    inset -1px -1.5px 3px rgba(232, 148, 146, 0.28),
+    0 0 0 1px rgba(236, 178, 168, 0.22),
+    0 1px 1.5px rgba(255, 224, 212, 0.16);
 }
 
-.wax-seal__monogram {
-  font-family: var(--font-seal);
-  font-size: clamp(1.75rem, 4.6vw, 2.15rem);
-  font-weight: 700;
-  line-height: 1;
-  color: #f3d786;
-  text-shadow:
-    0 -0.8px 0 rgba(255, 248, 220, 0.72),
-    0 1.5px 2px rgba(44, 4, 9, 0.9),
-    0 0 8px rgba(224, 182, 82, 0.28);
-  transform: translate(-1px, 0);
+.wax-seal__monogram-svg {
+  width: 78%;
+  height: 78%;
+  display: block;
+  overflow: visible;
+  filter:
+    drop-shadow(0 -0.6px 0 rgba(255, 248, 226, 0.55))
+    drop-shadow(1px 1.4px 1.6px rgba(46, 4, 9, 0.85));
 }
 
 .stage[data-state='closed'] .envelope-wrapper:hover .wax-seal {
@@ -818,36 +864,45 @@ body {
 
 .trifold__front {
   position: relative;
-  background: var(--paper-mid);
-  border-left: 1px solid rgba(182, 146, 87, 0.32);
-  border-right: 1px solid rgba(182, 146, 87, 0.32);
+  background-color: var(--paper-mid);
+  background-image:
+    var(--paper-grain),
+    linear-gradient(128deg, rgba(255, 250, 238, 0.42) 0%, transparent 52%, rgba(120, 94, 62, 0.06) 100%);
+  border-left: 1px solid rgba(168, 138, 96, 0.36);
+  border-right: 1px solid rgba(168, 138, 96, 0.36);
   overflow: hidden;
 }
 
 .trifold__panel--top .trifold__front {
-  background: linear-gradient(180deg, var(--paper-top) 0%, var(--paper-mid) 100%);
-  border-top: 1px solid rgba(182, 146, 87, 0.32);
-  border-radius: 4px 4px 0 0;
+  background-image:
+    var(--paper-grain),
+    linear-gradient(135deg, #fbf6ec 0%, var(--paper-top) 45%, var(--paper-mid) 100%);
+  border-top: 1px solid rgba(255, 250, 240, 0.85);
+  border-radius: 3px 3px 0 0;
   box-shadow:
-    0 -8px 24px -10px rgba(54, 38, 22, 0.14),
-    18px 0 34px -18px rgba(54, 38, 22, 0.18),
-    -18px 0 34px -18px rgba(54, 38, 22, 0.18);
+    inset 1px 1px 0 rgba(255, 252, 245, 0.75),
+    0 -8px 24px -10px rgba(48, 32, 16, 0.16),
+    18px 0 34px -18px rgba(48, 32, 16, 0.22),
+    -18px 0 34px -18px rgba(48, 32, 16, 0.16);
 }
 
 .trifold__panel--center .trifold__front {
   box-shadow:
-    18px 0 34px -18px rgba(54, 38, 22, 0.18),
-    -18px 0 34px -18px rgba(54, 38, 22, 0.18);
+    18px 0 34px -18px rgba(48, 32, 16, 0.22),
+    -18px 0 34px -18px rgba(48, 32, 16, 0.16);
 }
 
 .trifold__panel--bottom .trifold__front {
-  background: linear-gradient(180deg, var(--paper-mid) 0%, var(--paper-bottom) 100%);
-  border-bottom: 1px solid rgba(182, 146, 87, 0.32);
-  border-radius: 0 0 4px 4px;
+  background-image:
+    var(--paper-grain),
+    linear-gradient(155deg, var(--paper-mid) 0%, var(--paper-bottom) 100%);
+  border-bottom: 1px solid rgba(164, 136, 98, 0.44);
+  border-radius: 0 0 3px 3px;
   box-shadow:
-    0 22px 44px -14px rgba(54, 38, 22, 0.24),
-    18px 0 34px -18px rgba(54, 38, 22, 0.18),
-    -18px 0 34px -18px rgba(54, 38, 22, 0.18);
+    inset 0 -1px 0 rgba(154, 126, 88, 0.22),
+    0 24px 48px -12px rgba(42, 26, 12, 0.32),
+    18px 0 34px -18px rgba(48, 32, 16, 0.22),
+    -18px 0 34px -18px rgba(48, 32, 16, 0.16);
 }
 
 /* Back face of the folded paper visible during the 3D unfold swing */
@@ -855,9 +910,11 @@ body {
   position: absolute;
   inset: 0;
   transform: rotateX(180deg);
-  background: linear-gradient(180deg, var(--paper-back-top) 0%, var(--paper-back-bottom) 100%);
-  border: 1px solid rgba(182, 146, 87, 0.34);
-  box-shadow: inset 0 0 28px rgba(112, 86, 52, 0.08);
+  background-image:
+    var(--paper-grain),
+    linear-gradient(145deg, var(--paper-back-top) 0%, var(--paper-back-bottom) 100%);
+  border: 1px solid rgba(168, 138, 96, 0.38);
+  box-shadow: inset 0 0 28px rgba(104, 78, 46, 0.1);
 }
 
 .trifold__panel--top .trifold__back {
@@ -1101,6 +1158,10 @@ body {
 
   .envelope__table-shadow {
     transform: translate3d(8px, 10px, 0) rotateX(26deg) rotateZ(-4deg) scale(0.95);
+  }
+
+  .envelope__contact-ao {
+    transform: translate3d(2px, 3px, 0) rotateX(26deg) rotateZ(-4deg) scale(0.942);
   }
 
   .envelope-wrapper.is-picked-up .envelope {

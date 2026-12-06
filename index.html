@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -34,6 +34,7 @@
         aria-label="Tap to open the envelope and read the message for Daniel"
       >
         <div class="envelope__table-shadow" aria-hidden="true"></div>
+        <div class="envelope__contact-ao" aria-hidden="true"></div>
         <div class="envelope" id="envelope">
           <div class="envelope__back">
             <div class="envelope__lining" aria-hidden="true"></div>
@@ -70,11 +71,48 @@
             </div>
           </div>
 
-          <!-- Gold-Accented Crimson Wax Seal ("J") -->
+          <!-- Realistic Molded Crimson Wax Seal with Sleek Calligraphy "J" -->
           <div class="wax-seal" id="waxSeal" aria-hidden="true">
             <div class="wax-seal__rim"></div>
-            <div class="wax-seal__ring">
-              <span class="wax-seal__monogram">J</span>
+            <div class="wax-seal__well">
+              <svg
+                class="wax-seal__monogram-svg"
+                viewBox="0 0 64 64"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <linearGradient id="sealGold" x1="14" y1="12" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#fbf0d2" />
+                    <stop offset="48%" stop-color="#ebd09a" />
+                    <stop offset="100%" stop-color="#cfa968" />
+                  </linearGradient>
+                </defs>
+                <!-- Upper oval calligraphic loop & right hairline finial -->
+                <path
+                  d="M49.5 14.5C43 13.8 35.8 16.5 31.4 22.1C28.3 26.1 28.4 30.8 31.8 31.8C35.2 32.8 40.2 28.8 43.2 22.5C44.5 19.7 45.2 17 44.8 15.2"
+                  stroke="url(#sealGold)"
+                  stroke-width="1.55"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <!-- Main sleek slanted copperplate downstroke & bottom-left loop -->
+                <path
+                  d="M44.5 15.4C39.8 21.8 34.4 29.8 28.5 38.2C24.2 44.3 19.4 49.6 15.7 51.3C14.1 52 13.1 51.1 13.8 49.4C15.1 46.2 21.4 41.2 28.6 37.8C31.8 36.3 35.2 35.2 37.8 34.7"
+                  stroke="url(#sealGold)"
+                  stroke-width="2.15"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <!-- Subtle tapered swell along center spine for true calligraphy contrast -->
+                <path
+                  d="M42.2 18.6C37.6 25.1 32.4 32.6 26.8 40.3"
+                  stroke="url(#sealGold)"
+                  stroke-width="3.05"
+                  stroke-linecap="round"
+                  opacity="0.92"
+                />
+              </svg>
             </div>
           </div>
         </div>
