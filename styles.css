@@ -734,7 +734,7 @@ body {
 }
 
 /* ==========================================================================
-   Tri-Fold Serif Letter Stage & 3-Panel Unfolding Architecture
+   4-Fold Serif Letter Stage & 4-Panel Cascading Unfolding Architecture
    ========================================================================== */
 
 .letter-stage {
@@ -766,7 +766,7 @@ body {
 
 .letter {
   width: min(590px, 100%);
-  perspective: 1450px;
+  perspective: 1550px;
   opacity: 0;
   /* Starts lower and slightly angled as it is lifted up from the table */
   transform: translate3d(0, 62px, 0) rotateX(8deg) scale(0.84);
@@ -781,54 +781,79 @@ body {
   transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
 }
 
-.trifold {
+.quadfold {
   position: relative;
   width: 100%;
   transform-style: preserve-3d;
 }
 
-.trifold__panel {
+.fold-panel,
+.fold-panel__body {
   position: relative;
   width: 100%;
   transform-style: preserve-3d;
 }
 
-/* Panel stacking & hinges */
-.trifold__panel--center {
+/* Panel 2 is the flat upper-middle anchor */
+.fold-panel--2 {
   z-index: 2;
 }
 
-.trifold__panel--top {
-  z-index: 4;
+/* Panel 1 (Top quarter): hinged at bottom, unfolds upward */
+.fold-panel--1 {
+  z-index: 5;
   transform-origin: center bottom;
-  transform: translateZ(1.6px) rotateX(-176deg);
+  transform: translateZ(1.8px) rotateX(-176deg);
   will-change: transform;
-  transition: transform 0.84s var(--ease-unfold);
+  transition: transform 0.82s var(--ease-unfold);
 }
 
-.trifold__panel--bottom {
+/* Panel 3 (Lower-middle quarter): hinged at top, unfolds downward & carries Panel 4 */
+.fold-panel--3 {
+  z-index: 4;
+  transform-origin: center top;
+  transform: translateZ(1px) rotateX(174deg);
+  will-change: transform;
+  transition: transform 0.86s var(--ease-unfold);
+}
+
+/* Panel 4 (Bottom quarter): nested inside Panel 3, cascades downward once Panel 3 opens */
+.fold-panel--4 {
   z-index: 3;
   transform-origin: center top;
-  transform: translateZ(0.8px) rotateX(174deg);
-  will-change: transform;
-  transition: transform 0.88s var(--ease-unfold);
+  transform: translateZ(0.8px) rotateX(176deg);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition:
+    transform 0.88s var(--ease-unfold),
+    opacity 0.22s ease;
 }
 
-.letter.is-top-open .trifold__panel--top {
+.letter.is-p1-open .fold-panel--1 {
   transform: translateZ(0) rotateX(0deg);
 }
 
-.letter.is-bottom-open .trifold__panel--bottom {
+.letter.is-p3-open .fold-panel--3 {
   transform: translateZ(0) rotateX(0deg);
 }
 
-/* Front & Back Paper Faces */
-.trifold__face {
+.letter.is-p4-ready .fold-panel--4 {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.letter.is-p4-open .fold-panel--4 {
+  transform: translateZ(0) rotateX(0deg);
+}
+
+/* Front & Back Cotton Paper Faces */
+.fold-panel__face {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
-.trifold__front {
+.fold-panel__front {
   position: relative;
   background-color: var(--paper-mid);
   background-image:
@@ -839,7 +864,7 @@ body {
   overflow: hidden;
 }
 
-.trifold__panel--top .trifold__front {
+.fold-panel--1 .fold-panel__front {
   background-image:
     var(--paper-grain),
     linear-gradient(135deg, #fbf6ec 0%, var(--paper-top) 45%, var(--paper-mid) 100%);
@@ -852,13 +877,14 @@ body {
     -18px 0 34px -18px rgba(48, 32, 16, 0.16);
 }
 
-.trifold__panel--center .trifold__front {
+.fold-panel--2 .fold-panel__front,
+.fold-panel--3 > .fold-panel__body > .fold-panel__front {
   box-shadow:
     18px 0 34px -18px rgba(48, 32, 16, 0.22),
     -18px 0 34px -18px rgba(48, 32, 16, 0.16);
 }
 
-.trifold__panel--bottom .trifold__front {
+.fold-panel--4 .fold-panel__front {
   background-image:
     var(--paper-grain),
     linear-gradient(155deg, var(--paper-mid) 0%, var(--paper-bottom) 100%);
@@ -871,8 +897,8 @@ body {
     -18px 0 34px -18px rgba(48, 32, 16, 0.16);
 }
 
-/* Back face of the folded paper visible during the 3D unfold swing */
-.trifold__back {
+/* Back face of each folded cotton panel visible during the 3D unfold swing */
+.fold-panel__back {
   position: absolute;
   inset: 0;
   transform: rotateX(180deg);
@@ -883,16 +909,20 @@ body {
   box-shadow: inset 0 0 28px rgba(104, 78, 46, 0.1);
 }
 
-.trifold__panel--top .trifold__back {
-  border-radius: 0 0 4px 4px;
+.fold-panel__back--top {
+  border-radius: 0 0 3px 3px;
 }
 
-.trifold__panel--bottom .trifold__back {
-  border-radius: 4px 4px 0 0;
+.fold-panel__back--mid {
+  border-radius: 0;
 }
 
-/* Continuous inset stationery border across all 3 panels */
-.trifold__frame {
+.fold-panel__back--bottom {
+  border-radius: 3px 3px 0 0;
+}
+
+/* Continuous inset stationery border across all 4 panels */
+.fold-panel__frame {
   position: absolute;
   left: 12px;
   right: 12px;
@@ -901,37 +931,37 @@ body {
   border-right: 1px solid var(--paper-border);
 }
 
-.trifold__frame--top {
+.fold-panel__frame--top {
   top: 12px;
   bottom: 0;
   border-top: 1px solid var(--paper-border);
   border-radius: 2px 2px 0 0;
 }
 
-.trifold__frame--center {
+.fold-panel__frame--mid {
   top: 0;
   bottom: 0;
 }
 
-.trifold__frame--bottom {
+.fold-panel__frame--bottom {
   top: 0;
   bottom: 12px;
   border-bottom: 1px solid var(--paper-border);
   border-radius: 0 0 2px 2px;
 }
 
-/* Dynamic 3D paper fold crease shading */
-.trifold__crease-shadow {
+/* Dynamic 3D paper fold crease shading across the 3 horizontal fold seams */
+.fold-panel__crease {
   position: absolute;
   left: 0;
   right: 0;
-  height: 30px;
+  height: 28px;
   pointer-events: none;
   z-index: 3;
   transition: opacity 0.85s ease;
 }
 
-.trifold__crease-shadow--bottom {
+.fold-panel__crease--bottom {
   bottom: 0;
   background: linear-gradient(
     to top,
@@ -942,7 +972,7 @@ body {
   border-bottom: 1px solid rgba(139, 114, 82, 0.16);
 }
 
-.trifold__crease-shadow--top {
+.fold-panel__crease--top {
   top: 0;
   background: linear-gradient(
     to bottom,
@@ -953,24 +983,24 @@ body {
   border-top: 1px solid rgba(255, 255, 255, 0.72);
 }
 
-.letter.is-settled .trifold__crease-shadow {
+.letter.is-settled .fold-panel__crease {
   opacity: 0.36;
 }
 
 /* Generous interior cotton-paper padding */
-.trifold__inner {
+.fold-panel__inner {
   position: relative;
   z-index: 2;
   padding-left: clamp(26px, 6vw, 56px);
   padding-right: clamp(26px, 6vw, 56px);
 }
 
-.trifold__inner--top {
+.fold-panel__inner--top {
   padding-top: clamp(32px, 6vw, 52px);
   padding-bottom: 18px;
 }
 
-.trifold__inner--center {
+.fold-panel__inner--mid {
   padding-top: 16px;
   padding-bottom: 16px;
   display: flex;
@@ -978,7 +1008,7 @@ body {
   gap: 17px;
 }
 
-.trifold__inner--bottom {
+.fold-panel__inner--bottom {
   padding-top: 18px;
   padding-bottom: clamp(32px, 6vw, 50px);
   display: flex;
@@ -1146,29 +1176,29 @@ body {
     gap: 20px;
   }
 
-  .trifold__frame {
+  .fold-panel__frame {
     left: 9px;
     right: 9px;
   }
 
-  .trifold__frame--top {
+  .fold-panel__frame--top {
     top: 9px;
   }
 
-  .trifold__frame--bottom {
+  .fold-panel__frame--bottom {
     bottom: 9px;
   }
 
-  .trifold__inner {
+  .fold-panel__inner {
     padding-left: 22px;
     padding-right: 22px;
   }
 
-  .trifold__inner--top {
+  .fold-panel__inner--top {
     padding-top: 28px;
   }
 
-  .trifold__inner--bottom {
+  .fold-panel__inner--bottom {
     padding-bottom: 28px;
   }
 
@@ -1192,8 +1222,10 @@ body {
     transition-delay: 0ms !important;
   }
 
-  .trifold__panel--top,
-  .trifold__panel--bottom {
+  .fold-panel--1,
+  .fold-panel--3,
+  .fold-panel--4 {
     transform: rotateX(0deg) !important;
+    opacity: 1 !important;
   }
 }

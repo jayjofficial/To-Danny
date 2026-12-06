@@ -108,7 +108,7 @@
       envelope.classList.add('is-slip-rising');
     }, 870);
 
-    // 5. Bring folded tri-fold paper into reading position as envelope gently recedes
+    // 5. Bring folded 4-panel packet into reading position as envelope gently recedes
     schedule(() => {
       stage.dataset.state = 'unfolding';
       envelopeStage?.classList.add('is-receded');
@@ -122,22 +122,31 @@
       });
     }, 1220);
 
-    // 6. Unfold Top third panel upward
+    // 6. Unfold Panel 1 (top quarter) upward
     schedule(() => {
-      letterPaper.classList.add('is-top-open');
+      letterPaper.classList.add('is-p1-open');
     }, 1460);
 
-    // 7. Unfold Bottom third panel downward
+    // 7. Unfold Panel 3 (lower-middle quarter) downward
     schedule(() => {
-      letterPaper.classList.add('is-bottom-open');
-    }, 1740);
+      letterPaper.classList.add('is-p3-open');
+    }, 1720);
 
-    // 8. Settle folds and reveal replay control
+    // 8. Reveal nested Panel 4 as Panel 3 swings past vertical, then cascade it open downward
+    schedule(() => {
+      letterPaper.classList.add('is-p4-ready');
+    }, 2020);
+
+    schedule(() => {
+      letterPaper.classList.add('is-p4-open');
+    }, 2120);
+
+    // 9. Settle all 3 horizontal creases and reveal replay control
     schedule(() => {
       letterPaper.classList.add('is-settled');
       state = 'open';
       stage.dataset.state = 'open';
-    }, 2440);
+    }, 2880);
   }
 
   function closeEnvelope() {
@@ -154,49 +163,55 @@
       });
     }
 
-    // 1. Fold Bottom third panel up first
+    // 1. Fold Panel 4 (bottom quarter) back up onto Panel 3 first
     letterPaper.classList.remove('is-settled');
-    letterPaper.classList.remove('is-bottom-open');
+    letterPaper.classList.remove('is-p4-open');
 
-    // 2. Fold Top third panel back down over it
+    // 2. Tuck Panel 4 cleanly inside as Panel 3 folds back up onto Panel 2
     schedule(() => {
-      letterPaper.classList.remove('is-top-open');
-    }, 240);
+      letterPaper.classList.remove('is-p4-ready');
+      letterPaper.classList.remove('is-p3-open');
+    }, 340);
 
-    // 3. Return folded packet toward the open envelope
+    // 3. Fold Panel 1 (top quarter) back down over the front
+    schedule(() => {
+      letterPaper.classList.remove('is-p1-open');
+    }, 580);
+
+    // 4. Return folded packet toward the open envelope
     schedule(() => {
       letterPaper.classList.remove('is-visible');
       envelopeStage?.classList.remove('is-receded');
-    }, 840);
+    }, 1160);
 
-    // 4. Tuck slip back inside pocket
+    // 5. Tuck slip back inside pocket
     schedule(() => {
       letterStage.classList.remove('is-active');
       letterStage.setAttribute('aria-hidden', 'true');
       envelope.classList.remove('is-slip-rising');
-    }, 1160);
+    }, 1480);
 
-    // 5. Swing top flap shut with reverse 3D physics
+    // 6. Swing top flap shut with reverse 3D physics
     schedule(() => {
       envelope.classList.remove('is-flap-behind');
       envelope.classList.remove('is-flap-open');
       envelope.classList.add('is-flap-closing');
-    }, 1460);
+    }, 1760);
 
-    // 6. Re-press the crimson & gold "J" wax seal while still held up
+    // 7. Re-press the crimson & gold "J" wax seal while still held up
     schedule(() => {
       envelope.classList.remove('is-flap-closing');
       envelope.classList.remove('is-unsealed');
-    }, 2060);
+    }, 2360);
 
-    // 7. Gently set the sealed envelope back down onto the wooden table
+    // 8. Gently set the sealed envelope back down onto the wooden table
     schedule(() => {
       envelopeTrigger.classList.remove('is-picked-up');
       tableBg?.classList.remove('is-lifted');
       state = 'closed';
       stage.dataset.state = 'closed';
       envelopeTrigger.focus({ preventScroll: true });
-    }, 2380);
+    }, 2680);
   }
 
   // Tap / click & keyboard triggers

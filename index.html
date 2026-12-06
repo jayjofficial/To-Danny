@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
-    rel="stylesheet"
-  />
+    rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
   <div class="table-bg" id="tableBg" aria-hidden="true">
     <div class="table-surface"></div>
@@ -24,15 +25,8 @@
   <main class="stage" id="stage" data-state="closed">
     <!-- Closed & Opening Envelope Layer -->
     <section class="envelope-stage" aria-label="Sealed envelope for Daniel">
-      <div
-        class="envelope-wrapper"
-        id="envelopeTrigger"
-        role="button"
-        tabindex="0"
-        aria-expanded="false"
-        aria-controls="letterPaper"
-        aria-label="Tap to open the envelope and read the message for Daniel"
-      >
+      <div class="envelope-wrapper" id="envelopeTrigger" role="button" tabindex="0" aria-expanded="false"
+        aria-controls="letterPaper" aria-label="Tap to open the envelope and read the message for Daniel">
         <div class="envelope__table-shadow" aria-hidden="true"></div>
         <div class="envelope__contact-ao" aria-hidden="true"></div>
         <div class="envelope" id="envelope">
@@ -73,14 +67,7 @@
 
           <!-- Realistic Molded Crimson Wax Seal with Sleek Calligraphy "J" -->
           <div class="wax-seal" id="waxSeal" aria-hidden="true">
-            <img
-              class="wax-seal__img"
-              src="assets/wax-seal.png"
-              alt=""
-              width="256"
-              height="256"
-              draggable="false"
-            />
+            <img class="wax-seal__img" src="assets/wax-seal.png" alt="" width="256" height="256" draggable="false" />
           </div>
         </div>
       </div>
@@ -88,25 +75,21 @@
       <p class="tap-hint" id="tapHint">Tap to pick up &amp; open</p>
     </section>
 
-    <!-- Tri-Fold Serif Letter Layer -->
+    <!-- 4-Fold Serif Letter Layer -->
     <section class="letter-stage" id="letterStage" aria-hidden="true">
-      <article
-        class="letter"
-        id="letterPaper"
-        aria-label="A message to Daniel"
-      >
-        <div class="trifold">
-          <!-- TOP THIRD PANEL (hinged at bottom edge, unfolds upward) -->
-          <div class="trifold__panel trifold__panel--top">
-            <div class="trifold__face trifold__front">
-              <div class="trifold__frame trifold__frame--top" aria-hidden="true"></div>
-              <div class="trifold__inner trifold__inner--top">
+      <article class="letter" id="letterPaper" aria-label="A message to Daniel">
+        <div class="quadfold">
+          <!-- PANEL 1: TOP QUARTER (hinged at bottom edge, unfolds upward) -->
+          <div class="fold-panel fold-panel--1">
+            <div class="fold-panel__face fold-panel__front">
+              <div class="fold-panel__frame fold-panel__frame--top" aria-hidden="true"></div>
+              <div class="fold-panel__inner fold-panel__inner--top">
                 <div class="letter__ornament" aria-hidden="true">
                   <svg width="42" height="14" viewBox="0 0 42 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M1 7H14" stroke="currentColor" stroke-width="0.9" stroke-linecap="round"/>
-                    <path d="M28 7H41" stroke="currentColor" stroke-width="0.9" stroke-linecap="round"/>
-                    <path d="M21 1.6L24.8 7L21 12.4L17.2 7L21 1.6Z" stroke="currentColor" stroke-width="0.9"/>
-                    <circle cx="21" cy="7" r="1.4" fill="currentColor"/>
+                    <path d="M1 7H14" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" />
+                    <path d="M28 7H41" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" />
+                    <path d="M21 1.6L24.8 7L21 12.4L17.2 7L21 1.6Z" stroke="currentColor" stroke-width="0.9" />
+                    <circle cx="21" cy="7" r="1.4" fill="currentColor" />
                   </svg>
                 </div>
 
@@ -120,17 +103,17 @@
                   mind, but just read on; you might love this in the end.
                 </p>
               </div>
-              <div class="trifold__crease-shadow trifold__crease-shadow--bottom" aria-hidden="true"></div>
+              <div class="fold-panel__crease fold-panel__crease--bottom" aria-hidden="true"></div>
             </div>
-            <div class="trifold__face trifold__back" aria-hidden="true"></div>
+            <div class="fold-panel__face fold-panel__back fold-panel__back--top" aria-hidden="true"></div>
           </div>
 
-          <!-- CENTER THIRD PANEL (anchor panel) -->
-          <div class="trifold__panel trifold__panel--center">
-            <div class="trifold__face trifold__front">
-              <div class="trifold__frame trifold__frame--center" aria-hidden="true"></div>
-              <div class="trifold__crease-shadow trifold__crease-shadow--top" aria-hidden="true"></div>
-              <div class="trifold__inner trifold__inner--center">
+          <!-- PANEL 2: UPPER-MIDDLE QUARTER (anchor panel) -->
+          <div class="fold-panel fold-panel--2">
+            <div class="fold-panel__face fold-panel__front">
+              <div class="fold-panel__frame fold-panel__frame--mid" aria-hidden="true"></div>
+              <div class="fold-panel__crease fold-panel__crease--top" aria-hidden="true"></div>
+              <div class="fold-panel__inner fold-panel__inner--mid">
                 <p class="letter__paragraph">
                   My oldest messages of you go back to 27th December, 2022; the
                   day of the New Gen Christmas picnic. We have had other
@@ -151,70 +134,80 @@
                   I say this often, and I will say it again: “I’m glad I met
                   you. Thank God for Daniel Annan.”
                 </p>
-                <p class="letter__paragraph">
-                  You make me happy and at peace. You make me laugh. You listen
-                  (even when I talk a lot). You give sound advice and words of
-                  wisdom. You push me to become better. You know how to set me
-                  straight and bring me back on track (even if you think you’re
-                  still figuring it out). You check on me when I’m sick (and you
-                  don’t like knowing I am sick). You send me money even when I
-                  least expect it (and I’m constantly grateful for that). You
-                  read my mind a lot (and I’m not even kidding). You make time
-                  for me (even on your busiest days). You make me feel safe. You
-                  support me. You are thoughtful. You are kind. You care about
-                  me. You are present. You love me.
-                </p>
               </div>
-              <div class="trifold__crease-shadow trifold__crease-shadow--bottom" aria-hidden="true"></div>
+              <div class="fold-panel__crease fold-panel__crease--bottom" aria-hidden="true"></div>
             </div>
           </div>
 
-          <!-- BOTTOM THIRD PANEL (hinged at top edge, unfolds downward) -->
-          <div class="trifold__panel trifold__panel--bottom">
-            <div class="trifold__face trifold__front">
-              <div class="trifold__frame trifold__frame--bottom" aria-hidden="true"></div>
-              <div class="trifold__crease-shadow trifold__crease-shadow--top" aria-hidden="true"></div>
-              <div class="trifold__inner trifold__inner--bottom">
-                <p class="letter__paragraph">
-                  Even though we haven’t met in a long time, I’m glad I spent 4
-                  years of my life knowing you. There is more to know, and I’m
-                  all in for it. Thank you for giving me a portion of your time
-                  all these years.
-                </p>
-                <p class="letter__paragraph">
-                  I’m glad I get to see the man God is making you. I pray you
-                  constantly let Jesus lead and guide you. May you never lose
-                  your focus on Him. May you always stay in His presence, and
-                  may His presence walk with you wherever you go. May your love
-                  and wonder for Him never fade. You are great, and many great
-                  nations shall be birthed out of you. You will continue to
-                  bless the lives of His people and draw more souls into His
-                  Kingdom wherever He sends you. God, through you, will bring
-                  about so many great things in the lives of His people.
-                </p>
-                <p class="letter__paragraph">
-                  Thank you for choosing to let Jesus live through you.
-                </p>
-
-                <footer class="letter__closing">
-                  <span class="letter__signoff">With love,</span>
-                  <span class="letter__signature">Ma cherie Jane.</span>
-                </footer>
+          <!-- PANEL 3: LOWER-MIDDLE QUARTER (hinged at top edge, unfolds downward & carries Panel 4) -->
+          <div class="fold-panel fold-panel--3">
+            <div class="fold-panel__body">
+              <div class="fold-panel__face fold-panel__front">
+                <div class="fold-panel__frame fold-panel__frame--mid" aria-hidden="true"></div>
+                <div class="fold-panel__crease fold-panel__crease--top" aria-hidden="true"></div>
+                <div class="fold-panel__inner fold-panel__inner--mid">
+                  <p class="letter__paragraph">
+                    You make me happy and at peace. You make me laugh. You listen
+                    (even when I talk a lot). You give sound advice and words of
+                    wisdom. You push me to become better. You know how to set me
+                    straight and bring me back on track (even if you think you’re
+                    still figuring it out). You check on me when I’m sick (and you
+                    don’t like knowing I am sick). You send me money even when I
+                    least expect it (and I’m constantly grateful for that). You
+                    read my mind a lot (and I’m not even kidding). You make time
+                    for me (even on your busiest days). You make me feel safe. You
+                    support me. You are thoughtful. You are kind. You care about
+                    me. You are present. You love me.
+                  </p>
+                  <p class="letter__paragraph">
+                    Even though we haven’t met in a long time, I’m glad I spent 4
+                    years of my life knowing you. There is more to know, and I’m
+                    all in for it. Thank you for giving me a portion of your time
+                    all these years.
+                  </p>
+                </div>
+                <div class="fold-panel__crease fold-panel__crease--bottom" aria-hidden="true"></div>
               </div>
+              <div class="fold-panel__face fold-panel__back fold-panel__back--mid" aria-hidden="true"></div>
             </div>
-            <div class="trifold__face trifold__back" aria-hidden="true"></div>
+
+            <!-- PANEL 4: BOTTOM QUARTER (nested inside Panel 3, cascades downward) -->
+            <div class="fold-panel fold-panel--4">
+              <div class="fold-panel__face fold-panel__front">
+                <div class="fold-panel__frame fold-panel__frame--bottom" aria-hidden="true"></div>
+                <div class="fold-panel__crease fold-panel__crease--top" aria-hidden="true"></div>
+                <div class="fold-panel__inner fold-panel__inner--bottom">
+                  <p class="letter__paragraph">
+                    I’m glad I get to see the man God is making you. I pray you
+                    constantly let Jesus lead and guide you. May you never lose
+                    your focus on Him. May you always stay in His presence, and
+                    may His presence walk with you wherever you go. May your love
+                    and wonder for Him never fade. You are great, and many great
+                    nations shall be birthed out of you. You will continue to
+                    bless the lives of His people and draw more souls into His
+                    Kingdom wherever He sends you. God, through you, will bring
+                    about so many great things in the lives of His people.
+                  </p>
+                  <p class="letter__paragraph">
+                    Thank you for choosing to let Jesus live through you.
+                  </p>
+
+                  <footer class="letter__closing">
+                    <span class="letter__signoff">With love,</span>
+                    <span class="letter__signature">Jane.</span>
+                  </footer>
+                </div>
+              </div>
+              <div class="fold-panel__face fold-panel__back fold-panel__back--bottom" aria-hidden="true"></div>
+            </div>
           </div>
         </div>
       </article>
 
       <div class="controls">
-        <button
-          type="button"
-          class="fold-btn"
-          id="foldBtn"
-          aria-label="Fold the letter and close the envelope"
-        >
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" class="fold-btn" id="foldBtn" aria-label="Fold the letter and close the envelope">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 8l9 6 9-6" />
             <rect x="3" y="6" width="18" height="12" rx="2" />
           </svg>
@@ -227,4 +220,5 @@
   <script src="config.js"></script>
   <script src="script.js"></script>
 </body>
+
 </html>
