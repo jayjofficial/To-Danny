@@ -1,0 +1,13 @@
+{
+  "name": "to-danny",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An interactive unfolding envelope and letter to Daniel, backed by Convex.",
+  "scripts": {
+    "convex:dev": "convex dev",
+    "convex:deploy": "convex deploy"
+  },
+  "dependencies": {
+    "convex": "^1.21.0"
+  }
+}
