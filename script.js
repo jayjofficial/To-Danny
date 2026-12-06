@@ -87,7 +87,7 @@
 
     logEnvelopeOpen();
 
-    // 1. Pick the envelope up off the wooden table closer to the reader
+    // 1. Pick the envelope up off the sunlit oak table into reading view
     envelopeTrigger.classList.add('is-picked-up');
     tableBg?.classList.add('is-lifted');
 
@@ -95,18 +95,18 @@
     schedule(() => {
       envelope.classList.add('is-unsealed');
       spawnSealShimmer();
-    }, 260);
+    }, 420);
 
     // 3. Swing top flap open with smooth 3D spring physics
     schedule(() => {
       envelope.classList.add('is-flap-open');
-    }, 400);
+    }, 560);
 
     // 4. Move opened flap behind pocket at midpoint & slide folded packet up
     schedule(() => {
       envelope.classList.add('is-flap-behind');
       envelope.classList.add('is-slip-rising');
-    }, 710);
+    }, 870);
 
     // 5. Bring folded tri-fold paper into reading position as envelope gently recedes
     schedule(() => {
@@ -120,24 +120,24 @@
           letterPaper.classList.add('is-visible');
         });
       });
-    }, 1060);
+    }, 1220);
 
     // 6. Unfold Top third panel upward
     schedule(() => {
       letterPaper.classList.add('is-top-open');
-    }, 1300);
+    }, 1460);
 
     // 7. Unfold Bottom third panel downward
     schedule(() => {
       letterPaper.classList.add('is-bottom-open');
-    }, 1580);
+    }, 1740);
 
     // 8. Settle folds and reveal replay control
     schedule(() => {
       letterPaper.classList.add('is-settled');
       state = 'open';
       stage.dataset.state = 'open';
-    }, 2280);
+    }, 2440);
   }
 
   function closeEnvelope() {

@@ -3,13 +3,12 @@
    ========================================================================== */
 
 :root {
-  /* Warm sunlit walnut study table palette */
-  --wood-highlight: #876040;
-  --wood-mid: #63432b;
-  --wood-deep: #3d2718;
-  --wood-darkest: #24160d;
-  --desk-shadow: rgba(24, 12, 5, 0.42);
-  --desk-shadow-deep: rgba(16, 8, 3, 0.56);
+  /* Sunlit morning pale-oak table & coastal window palette */
+  --wood-highlight: #e6d5bf;
+  --wood-mid: #d2ba9c;
+  --wood-deep: #b89c7c;
+  --desk-shadow: rgba(66, 46, 26, 0.28);
+  --desk-shadow-deep: rgba(44, 29, 15, 0.36);
 
   /* Envelope heavy cotton cardstock */
   --env-front: #fbf7ef;
@@ -54,7 +53,7 @@
   /* Typography */
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-body: 'Lora', Georgia, 'Times New Roman', serif;
-  --font-seal: 'Great Vibes', 'Brush Script MT', cursive;
+  --font-seal: 'Dancing Script', 'Segoe Script', cursive;
 
   /* Motion curves */
   --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
@@ -77,14 +76,14 @@ body {
 body {
   font-family: var(--font-body);
   color: var(--ink-primary);
-  background: var(--wood-deep);
+  background: var(--wood-mid);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
 }
 
 /* ==========================================================================
-   Sunlit Wooden Table Surface & Depth-of-Field Layer
+   Sunlit Window & Pale Oak Table Scene + Depth-of-Field Layer
    ========================================================================== */
 
 .table-bg {
@@ -93,88 +92,33 @@ body {
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
-  background: var(--wood-darkest);
+  background: linear-gradient(180deg, #f6ead8 0%, #d8c3a8 52%, #bfa280 100%);
 }
 
 .table-surface {
   position: absolute;
-  inset: -3%;
-  background:
-    radial-gradient(ellipse 80% 72% at 38% 30%, rgba(166, 120, 78, 0.58) 0%, transparent 66%),
-    radial-gradient(ellipse 68% 64% at 62% 54%, rgba(128, 88, 55, 0.44) 0%, transparent 72%),
-    linear-gradient(168deg, var(--wood-highlight) 0%, var(--wood-mid) 44%, var(--wood-deep) 82%, var(--wood-darkest) 100%);
+  inset: -2%;
+  background-color: var(--wood-mid);
+  background-image: url('assets/table-scene.jpg');
+  background-size: cover;
+  background-position: 54% 48%;
+  background-repeat: no-repeat;
   transform: scale(1.02);
   will-change: transform;
   transition: transform 0.95s var(--ease-paper);
 }
 
-/* Subtle horizontal walnut tabletop planks */
-.table-planks {
-  position: absolute;
-  inset: 0;
-  opacity: 0.42;
-  background-image:
-    repeating-linear-gradient(
-      180deg,
-      rgba(24, 13, 6, 0.42) 0px,
-      rgba(24, 13, 6, 0.42) 1.5px,
-      rgba(255, 224, 184, 0.08) 1.5px,
-      rgba(255, 224, 184, 0.08) 3px,
-      transparent 3px,
-      transparent 168px
-    ),
-    repeating-linear-gradient(
-      180deg,
-      rgba(255, 214, 168, 0.05) 0px,
-      transparent 55px,
-      rgba(28, 15, 7, 0.09) 115px,
-      rgba(255, 214, 168, 0.04) 168px
-    );
-}
-
-/* Organic stretched horizontal wood grain fibers */
-.table-grain {
-  position: absolute;
-  inset: 0;
-  opacity: 0.46;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.14' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)' opacity='0.55'/%3E%3C/svg%3E");
-  background-size: 600px 300px;
-  mix-blend-mode: multiply;
-}
-
-/* Warm diagonal window sunlight falling across the tabletop */
-.table-sunlight {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 64% 58% at 24% 18%, rgba(255, 234, 196, 0.24) 0%, rgba(255, 224, 178, 0.07) 48%, transparent 74%),
-    linear-gradient(124deg, rgba(255, 232, 192, 0.12) 0%, transparent 46%, rgba(16, 8, 3, 0.22) 100%);
-}
-
-/* Soft natural edge vignette framing the center of the table */
-.table-vignette {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse 76% 74% at 50% 48%,
-    transparent 42%,
-    rgba(22, 11, 5, 0.34) 80%,
-    rgba(14, 7, 3, 0.58) 100%
-  );
-}
-
-/* Depth-of-field veil that fades in as Daniel lifts the letter closer to read */
+/* Soft warm golden-hour bokeh veil when Daniel lifts the letter to read */
 .table-depth-veil {
   position: absolute;
   inset: 0;
   background: radial-gradient(
     circle at 50% 48%,
-    rgba(30, 18, 10, 0.16) 0%,
-    rgba(18, 10, 5, 0.44) 100%
+    rgba(248, 238, 222, 0.14) 0%,
+    rgba(58, 42, 28, 0.32) 100%
   );
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   opacity: 0;
   will-change: opacity;
   transition: opacity 0.85s var(--ease-paper);
@@ -239,9 +183,9 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 26px;
-  padding: 20px;
+  justify-content: flex-end;
+  gap: 18px;
+  padding: 20px 20px clamp(36px, 9.5vh, 96px);
   transition:
     transform 0.85s var(--ease-paper),
     opacity 0.72s var(--ease-paper);
@@ -249,8 +193,8 @@ body {
 }
 
 .envelope-stage.is-receded {
-  transform: translate3d(0, 16vh, 0) scale(0.86);
-  opacity: 0.26;
+  transform: translate3d(0, 12vh, 0) scale(0.88);
+  opacity: 0.2;
   pointer-events: none;
 }
 
@@ -258,7 +202,7 @@ body {
   position: relative;
   width: var(--env-w);
   height: var(--env-h);
-  perspective: 1200px;
+  perspective: 1100px;
   cursor: pointer;
   outline: none;
   touch-action: manipulation;
@@ -272,34 +216,34 @@ body {
     0 24px 48px -12px var(--desk-shadow-deep);
 }
 
-/* Grounded contact shadow resting on the wooden table underneath the envelope */
+/* Grounded directional shadow cast right-and-down from the morning window light */
 .envelope__table-shadow {
   position: absolute;
-  inset: 6px 4px -4px 4px;
-  border-radius: 8px;
-  background: rgba(16, 7, 2, 0.52);
-  filter: blur(10px);
-  transform: translate3d(0, 8px, 0) rotate(-1.8deg) scale(0.985);
-  opacity: 0.78;
+  inset: 6px 2px -4px 4px;
+  border-radius: 6px;
+  background: rgba(54, 36, 18, 0.44);
+  filter: blur(9px);
+  transform: translate3d(10px, 12px, 0) rotateX(38deg) rotateZ(-8deg) scale(0.93);
+  opacity: 0.72;
   pointer-events: none;
   will-change: transform, opacity;
   transition:
-    transform 0.65s var(--ease-paper),
-    opacity 0.65s var(--ease-paper),
-    filter 0.65s var(--ease-paper);
+    transform 0.72s var(--ease-paper),
+    opacity 0.72s var(--ease-paper),
+    filter 0.72s var(--ease-paper);
 }
 
 .stage[data-state='closed'] .envelope-wrapper:hover .envelope__table-shadow {
-  transform: translate3d(0, 18px, 0) rotate(-1deg) scale(0.96);
-  opacity: 0.6;
-  filter: blur(16px);
+  transform: translate3d(16px, 22px, 0) rotateX(34deg) rotateZ(-7deg) scale(0.91);
+  opacity: 0.52;
+  filter: blur(15px);
 }
 
-/* As Daniel picks the envelope up off the table, the cast shadow drops and softens */
+/* As Daniel picks the envelope up off the oak table, the shadow drops away below */
 .envelope-wrapper.is-picked-up .envelope__table-shadow {
-  transform: translate3d(0, 44px, 0) rotate(0deg) scale(0.88);
-  opacity: 0.34;
-  filter: blur(26px);
+  transform: translate3d(26px, 52px, 0) rotateX(36deg) rotateZ(-6deg) scale(0.84);
+  opacity: 0.24;
+  filter: blur(24px);
 }
 
 .envelope {
@@ -307,27 +251,27 @@ body {
   width: 100%;
   height: 100%;
   perspective: 1200px;
-  /* Resting flat on the wooden tabletop */
-  transform: translate3d(0, 0, 0) rotateX(calc(9deg + var(--tilt-x))) rotateY(var(--tilt-y)) rotate(-1.8deg) scale(0.96);
+  /* Lying naturally flat in 3D perspective on the pale oak tabletop */
+  transform: translate3d(0, 0, 0) rotateX(calc(38deg + var(--tilt-x))) rotateY(var(--tilt-y)) rotateZ(-8deg) scale(0.92);
   will-change: transform;
-  transition: transform 0.62s var(--ease-paper), box-shadow 0.62s var(--ease-paper);
-  border-radius: 5px;
+  transition: transform 0.72s var(--ease-paper), box-shadow 0.72s var(--ease-paper);
+  border-radius: 4px;
   box-shadow:
-    0 1px 2px rgba(24, 11, 4, 0.38),
-    0 6px 14px -4px var(--desk-shadow),
-    0 14px 28px -10px var(--desk-shadow-deep);
+    3px 4px 5px rgba(58, 38, 20, 0.3),
+    8px 10px 18px -4px var(--desk-shadow),
+    12px 16px 28px -8px var(--desk-shadow-deep);
 }
 
 .stage[data-state='closed'] .envelope-wrapper:hover .envelope {
-  transform: translate3d(0, -8px, 0) rotateX(calc(4deg + var(--tilt-x))) rotateY(var(--tilt-y)) rotate(-0.8deg) scale(0.99);
+  transform: translate3d(0, -12px, 0) rotateX(calc(28deg + var(--tilt-x))) rotateY(var(--tilt-y)) rotateZ(-5.5deg) scale(0.96);
   box-shadow:
-    0 4px 10px rgba(24, 11, 4, 0.28),
-    0 22px 42px -10px var(--desk-shadow),
-    0 38px 66px -16px var(--desk-shadow-deep);
+    6px 10px 12px rgba(58, 38, 20, 0.22),
+    14px 24px 36px -8px var(--desk-shadow),
+    18px 34px 56px -14px var(--desk-shadow-deep);
 }
 
 .stage[data-state='closed'] .envelope-wrapper:active .envelope {
-  transform: translate3d(0, -3px, 0) rotateX(6deg) rotate(-1.2deg) scale(0.975);
+  transform: translate3d(0, -5px, 0) rotateX(33deg) rotateZ(-6.5deg) scale(0.94);
 }
 
 .stage:not([data-state='closed']) .envelope-wrapper {
@@ -335,13 +279,13 @@ body {
   pointer-events: none;
 }
 
-/* Physically picked up off the table closer to the reader */
+/* Physically picked up off the table straight up in front of Daniel */
 .envelope-wrapper.is-picked-up .envelope {
-  transform: translate3d(0, -14px, 0) rotateX(0deg) rotateY(0deg) rotate(0deg) scale(1.04);
+  transform: translate3d(0, -18vh, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.03);
   box-shadow:
-    0 10px 20px rgba(18, 9, 3, 0.26),
-    0 34px 62px -12px rgba(14, 7, 3, 0.44),
-    0 56px 90px -20px rgba(10, 5, 2, 0.48);
+    0 12px 22px rgba(42, 26, 12, 0.2),
+    0 32px 60px -12px rgba(34, 21, 10, 0.34),
+    0 52px 88px -20px rgba(24, 14, 6, 0.36);
 }
 
 /* Back Plate & Patterned Antique Lining */
@@ -732,21 +676,15 @@ body {
 
 .wax-seal__monogram {
   font-family: var(--font-seal);
-  font-size: clamp(1.95rem, 5.2vw, 2.45rem);
-  font-weight: 400;
+  font-size: clamp(1.75rem, 4.6vw, 2.15rem);
+  font-weight: 700;
   line-height: 1;
-  padding: 0 4px;
-  background: linear-gradient(
-    150deg,
-    var(--gold-light) 0%,
-    var(--gold-mid) 48%,
-    var(--gold-deep) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 1px 1px rgba(42, 4, 9, 0.85));
-  transform: translate(-1px, 2px);
+  color: #f3d786;
+  text-shadow:
+    0 -0.8px 0 rgba(255, 248, 220, 0.72),
+    0 1.5px 2px rgba(44, 4, 9, 0.9),
+    0 0 8px rgba(224, 182, 82, 0.28);
+  transform: translate(-1px, 0);
 }
 
 .stage[data-state='closed'] .envelope-wrapper:hover .wax-seal {
@@ -758,14 +696,15 @@ body {
   opacity: 0;
 }
 
-/* Gentle tap hint beneath the envelope on the wooden table */
+/* Gentle tap hint resting beneath the envelope on the pale oak table */
 .tap-hint {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 1.1rem;
+  font-size: 1.12rem;
+  font-weight: 500;
   letter-spacing: 0.05em;
-  color: rgba(250, 240, 222, 0.9);
-  text-shadow: 0 2px 8px rgba(18, 9, 3, 0.65);
+  color: #3b2c1f;
+  text-shadow: 0 1px 12px rgba(255, 248, 236, 0.85);
   transition: opacity 0.42s ease, transform 0.42s ease;
   animation: gentle-breathe 3.2s ease-in-out infinite;
 }
@@ -1137,14 +1076,35 @@ body {
    ========================================================================== */
 
 @media (max-width: 560px) {
+  .table-surface {
+    background-position: 66% 50%;
+  }
+
   .table-depth-veil {
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+  }
+
+  .envelope-stage {
+    padding: 20px 16px clamp(48px, 12vh, 108px);
+    gap: 16px;
   }
 
   .envelope-wrapper,
   .envelope {
     perspective: 920px;
+  }
+
+  .envelope {
+    transform: translate3d(0, 0, 0) rotateX(26deg) rotateZ(-4deg) scale(0.94);
+  }
+
+  .envelope__table-shadow {
+    transform: translate3d(8px, 10px, 0) rotateX(26deg) rotateZ(-4deg) scale(0.95);
+  }
+
+  .envelope-wrapper.is-picked-up .envelope {
+    transform: translate3d(0, -16vh, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.02);
   }
 
   .letter {
