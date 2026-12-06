@@ -652,85 +652,51 @@ body {
   position: absolute;
   left: 50%;
   top: 53%;
-  width: clamp(58px, 14.5vw, 72px);
-  height: clamp(58px, 14.5vw, 72px);
+  width: clamp(60px, 15vw, 76px);
+  height: clamp(60px, 15vw, 76px);
   transform: translate(-50%, -50%) scale(1);
   z-index: 9;
   display: grid;
   place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
   pointer-events: none;
   will-change: transform, opacity;
+  filter:
+    drop-shadow(1px 2px 3px rgba(54, 24, 16, 0.36))
+    drop-shadow(3px 6px 10px rgba(54, 24, 16, 0.28));
   transition:
     transform 0.42s var(--ease-paper),
-    opacity 0.34s ease;
+    opacity 0.34s ease,
+    filter 0.42s ease;
 }
 
-.wax-seal__rim {
-  position: absolute;
-  inset: 0;
-  border-radius: 51% 49% 50% 50% / 49% 51% 49% 51%;
-  background: radial-gradient(
-    circle at 30% 25%,
-    var(--wax-bright) 0%,
-    var(--wax-mid) 56%,
-    var(--wax-deep) 100%
-  );
-  box-shadow:
-    inset 1.5px 2px 4px var(--wax-lip-light),
-    inset -2px -3px 6px rgba(42, 4, 9, 0.62),
-    3px 5px 10px rgba(56, 22, 16, 0.42),
-    1px 2px 3px rgba(56, 22, 16, 0.34);
-  overflow: hidden;
-}
-
-/* Soft morning-light satin glint across the crimson wax on hover */
-.wax-seal__rim::after {
+/* Subtle morning-light satin glint sweeping across the crimson wax on hover */
+.wax-seal::after {
   content: '';
   position: absolute;
-  inset: -30%;
+  inset: -20%;
   background: linear-gradient(
     120deg,
-    transparent 36%,
-    rgba(255, 240, 224, 0.24) 50%,
-    transparent 64%
+    transparent 38%,
+    rgba(255, 244, 224, 0.28) 50%,
+    transparent 62%
   );
-  transform: translateX(-110%);
+  transform: translateX(-120%);
   transition: transform 0.75s var(--ease-paper);
+  pointer-events: none;
 }
 
-.stage[data-state='closed'] .envelope-wrapper:hover .wax-seal__rim::after {
-  transform: translateX(110%);
+.stage[data-state='closed'] .envelope-wrapper:hover .wax-seal::after {
+  transform: translateX(120%);
 }
 
-/* Recessed circular wax impression well (molded crimson lip, like stamped sealing wax) */
-.wax-seal__well {
-  position: relative;
-  width: 78%;
-  height: 78%;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(
-    circle at 62% 66%,
-    #9f2431 0%,
-    var(--wax-mid) 60%,
-    #63101a 100%
-  );
-  box-shadow:
-    inset 1.5px 2px 4px rgba(46, 5, 10, 0.62),
-    inset -1px -1.5px 3px rgba(232, 148, 146, 0.28),
-    0 0 0 1px rgba(236, 178, 168, 0.22),
-    0 1px 1.5px rgba(255, 224, 212, 0.16);
-}
-
-.wax-seal__monogram-svg {
-  width: 78%;
-  height: 78%;
+.wax-seal__img {
+  width: 100%;
+  height: 100%;
   display: block;
-  overflow: visible;
-  filter:
-    drop-shadow(0 -0.6px 0 rgba(255, 248, 226, 0.55))
-    drop-shadow(1px 1.4px 1.6px rgba(46, 4, 9, 0.85));
+  object-fit: contain;
+  user-select: none;
 }
 
 .stage[data-state='closed'] .envelope-wrapper:hover .wax-seal {
