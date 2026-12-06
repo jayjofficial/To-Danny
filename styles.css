@@ -1,55 +1,61 @@
 /* ==========================================================================
-   For Daniel — Tactile Heirloom Envelope & Unfolding Letter
+   For Daniel — Tri-Fold Serif Letter & Gold-Accented Crimson Wax Seal
    ========================================================================== */
 
 :root {
-  /* Warm daylight stationery palette */
-  --desk-top: #f3ede2;
-  --desk-bottom: #e5dac8;
-  --desk-shadow: rgba(68, 49, 31, 0.16);
-  --desk-shadow-deep: rgba(54, 38, 22, 0.24);
+  /* Warm daylight desk palette */
+  --desk-top: #f4eee3;
+  --desk-bottom: #e4d8c5;
+  --desk-shadow: rgba(66, 47, 29, 0.16);
+  --desk-shadow-deep: rgba(52, 36, 20, 0.25);
 
-  /* Envelope cotton cardstock */
+  /* Envelope heavy cotton cardstock */
   --env-front: #fbf7ef;
-  --env-pocket: #f6efe2;
-  --env-side-left: #efe6d6;
-  --env-side-right: #eae0ce;
-  --env-back: #e6dac6;
+  --env-pocket: #f5ede0;
+  --env-side-left: #eee5d5;
+  --env-side-right: #e8decb;
+  --env-back: #e4d8c3;
   --env-flap: #fcf8f1;
-  --env-flap-edge: rgba(139, 114, 82, 0.2);
 
-  /* Decorative antique lining */
-  --lining-bg: #dfd1b8;
-  --lining-pattern: rgba(138, 107, 68, 0.22);
+  /* Antique crosshatch envelope lining */
+  --lining-bg: #decfae;
+  --lining-pattern: rgba(142, 108, 62, 0.24);
 
-  /* Wax seal */
-  --wax-light: #a8323c;
-  --wax-mid: #862029;
-  --wax-dark: #5c1118;
-  --wax-highlight: rgba(255, 220, 214, 0.34);
+  /* Gold-accented crimson sealing wax */
+  --wax-bright: #be2131;
+  --wax-mid: #8e121f;
+  --wax-deep: #530710;
+  --wax-spec: rgba(255, 224, 214, 0.36);
 
-  /* Letter cotton paper & ink */
-  --paper-bg: #fffdf8;
-  --paper-border: #e6dbc7;
-  --paper-accent: #b29264;
-  --ink-primary: #2d251e;
-  --ink-secondary: #4e4237;
-  --ink-muted: #847463;
+  --gold-light: #fbf0c8;
+  --gold-mid: #dcb454;
+  --gold-deep: #9c7424;
 
-  /* Envelope geometry */
+  /* Fine cotton letter paper & serif ink */
+  --paper-top: #fffefb;
+  --paper-mid: #fffcf5;
+  --paper-bottom: #faf4e8;
+  --paper-back-top: #f7f1e4;
+  --paper-back-bottom: #ede3d0;
+  --paper-border: #e5d8c0;
+  --paper-accent: #b69257;
+  --ink-primary: #282019;
+  --ink-secondary: #3e332a;
+  --ink-muted: #7c6c5a;
+
+  /* Responsive envelope geometry */
   --env-w: min(440px, 88vw);
   --env-h: calc(var(--env-w) * 0.64);
   --tilt-x: 0deg;
   --tilt-y: 0deg;
 
-  /* Typography */
+  /* Full serif typography */
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-body: 'Lora', Georgia, serif;
-  --font-script: 'Caveat', 'Segoe Script', cursive;
+  --font-body: 'Lora', Georgia, 'Times New Roman', serif;
 
-  /* Motion */
+  /* Motion curves */
   --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-flap: cubic-bezier(0.37, 0, 0.22, 1);
+  --ease-unfold: cubic-bezier(0.2, 1.03, 0.34, 1);
 }
 
 *,
@@ -71,10 +77,13 @@ body {
   background: radial-gradient(circle at 50% 24%, var(--desk-top) 0%, var(--desk-bottom) 100%);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-/* Subtle fine-paper noise texture & warm daylight beams */
+/* ==========================================================================
+   Ambient Desk Lighting & Fine Paper Grain
+   ========================================================================== */
+
 .ambient-bg {
   position: fixed;
   inset: 0;
@@ -87,7 +96,7 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  opacity: 0.32;
+  opacity: 0.3;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
   mix-blend-mode: multiply;
 }
@@ -116,40 +125,10 @@ body {
   max-height: 560px;
   bottom: -20%;
   right: -10%;
-  background: radial-gradient(circle, rgba(209, 179, 134, 0.24) 0%, rgba(209, 179, 134, 0) 70%);
+  background: radial-gradient(circle, rgba(212, 179, 126, 0.24) 0%, rgba(212, 179, 126, 0) 70%);
 }
 
-/* ==========================================================================
-   Main Stage Layout
-   ========================================================================== */
-
-.stage {
-  position: relative;
-  z-index: 1;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(24px, 5vw, 48px) 20px;
-  gap: 28px;
-}
-
-/* ==========================================================================
-   Scene Container
-   ========================================================================== */
-
-.scene {
-  position: relative;
-  width: 100%;
-  max-width: 640px;
-  min-height: var(--env-h);
-  perspective: 1200px;
-  display: grid;
-  place-items: center;
-}
-
-/* Delicate gold dust particles on seal break */
+/* Gold leaf shimmer burst when wax seal opens */
 .shimmer-layer {
   position: fixed;
   inset: 0;
@@ -163,10 +142,10 @@ body {
   width: var(--size, 5px);
   height: var(--size, 5px);
   border-radius: 50%;
-  background: radial-gradient(circle, #f7e4b6 0%, #c89b52 70%, transparent 100%);
+  background: radial-gradient(circle, var(--gold-light) 0%, var(--gold-mid) 65%, transparent 100%);
   opacity: 0;
-  transform: translate(-50%, -50%) scale(0.4);
-  animation: mote-burst var(--dur, 1100ms) var(--ease-paper) forwards;
+  transform: translate(-50%, -50%) scale(0.35);
+  animation: mote-burst var(--dur, 1050ms) var(--ease-paper) forwards;
 }
 
 @keyframes mote-burst {
@@ -174,39 +153,62 @@ body {
     opacity: 0;
     transform: translate(-50%, -50%) scale(0.3);
   }
-  18% {
-    opacity: 0.95;
+  16% {
+    opacity: 1;
   }
   100% {
     opacity: 0;
-    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1);
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15);
   }
 }
 
 /* ==========================================================================
-   Interactive Envelope
+   Main Stage & Envelope Layer
    ========================================================================== */
 
+.stage {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+}
+
+.envelope-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  padding: 20px;
+  transition:
+    transform 0.85s var(--ease-paper),
+    opacity 0.72s var(--ease-paper);
+  will-change: transform, opacity;
+}
+
+.envelope-stage.is-receded {
+  transform: translate3d(0, 14vh, 0) scale(0.9);
+  opacity: 0.22;
+  pointer-events: none;
+}
+
 .envelope-wrapper {
-  grid-area: 1 / 1;
   position: relative;
   width: var(--env-w);
   height: var(--env-h);
   perspective: 1200px;
   cursor: pointer;
   outline: none;
-  z-index: 10;
+  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition:
-    transform 0.9s var(--ease-paper),
-    opacity 0.7s var(--ease-paper),
-    filter 0.7s var(--ease-paper);
 }
 
 .envelope-wrapper:focus-visible .envelope {
   box-shadow:
-    0 0 0 3px var(--paper-bg),
-    0 0 0 5px var(--paper-accent),
+    0 0 0 3px var(--paper-top),
+    0 0 0 5px var(--gold-mid),
     0 24px 48px -12px var(--desk-shadow-deep);
 }
 
@@ -216,51 +218,42 @@ body {
   height: 100%;
   perspective: 1200px;
   transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) rotate(-1deg);
-  transition: transform 0.55s var(--ease-paper), box-shadow 0.55s var(--ease-paper);
+  transition: transform 0.52s var(--ease-paper), box-shadow 0.52s var(--ease-paper);
   border-radius: 5px;
   box-shadow:
-    0 2px 4px rgba(68, 49, 31, 0.08),
+    0 2px 4px rgba(66, 47, 29, 0.08),
     0 18px 36px -10px var(--desk-shadow),
     0 34px 64px -18px var(--desk-shadow-deep);
 }
 
 .stage[data-state='closed'] .envelope-wrapper:hover .envelope {
-  transform: translateY(-6px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) rotate(-0.4deg);
+  transform: translateY(-6px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) rotate(-0.35deg);
   box-shadow:
-    0 4px 8px rgba(68, 49, 31, 0.08),
-    0 26px 46px -10px var(--desk-shadow),
-    0 44px 74px -18px var(--desk-shadow-deep);
+    0 4px 8px rgba(66, 47, 29, 0.08),
+    0 26px 48px -10px var(--desk-shadow),
+    0 46px 76px -18px var(--desk-shadow-deep);
 }
 
 .stage[data-state='closed'] .envelope-wrapper:active .envelope {
-  transform: translateY(-2px) scale(0.992);
+  transform: translateY(-1px) scale(0.988);
 }
 
-/* When opened, the unfolded envelope glides softly beneath as a serene backdrop */
-.stage[data-state='opening'] .envelope-wrapper,
-.stage[data-state='open'] .envelope-wrapper {
+.stage:not([data-state='closed']) .envelope-wrapper {
   cursor: default;
   pointer-events: none;
 }
 
-.stage[data-state='open'] .envelope-wrapper {
-  transform: translateY(42%) scale(0.92);
-  opacity: 0.36;
-  filter: blur(0.4px);
-}
-
-.stage[data-state='opening'] .envelope,
-.stage[data-state='open'] .envelope {
+.stage:not([data-state='closed']) .envelope {
   transform: rotate(0deg);
 }
 
-/* Envelope Back Plate & Patterned Inner Lining */
+/* Back Plate & Patterned Antique Lining */
 .envelope__back {
   position: absolute;
   inset: 0;
   border-radius: 5px;
   background: var(--env-back);
-  border: 1px solid rgba(154, 128, 94, 0.25);
+  border: 1px solid rgba(154, 128, 94, 0.26);
   overflow: hidden;
   z-index: 1;
 }
@@ -271,7 +264,7 @@ body {
   border-radius: 3px;
   background-color: var(--lining-bg);
   background-image:
-    radial-gradient(circle at 50% 0%, rgba(255, 250, 240, 0.35), transparent 65%),
+    radial-gradient(circle at 50% 0%, rgba(255, 250, 240, 0.38), transparent 65%),
     repeating-linear-gradient(
       45deg,
       transparent,
@@ -289,7 +282,7 @@ body {
   box-shadow: inset 0 10px 24px rgba(84, 62, 36, 0.14);
 }
 
-/* Tucked letter slip inside the pocket */
+/* Folded Letter Packet Sliding Out of the Pocket */
 .envelope__slip {
   position: absolute;
   left: 7%;
@@ -297,39 +290,54 @@ body {
   bottom: 10%;
   height: 78%;
   z-index: 3;
-  background: linear-gradient(180deg, #fffefb 0%, #faf4e8 100%);
-  border: 1px solid rgba(196, 174, 141, 0.35);
+  background: linear-gradient(180deg, var(--paper-top) 0%, var(--paper-bottom) 100%);
+  border: 1px solid rgba(182, 146, 87, 0.36);
   border-radius: 3px;
-  padding: 18px 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  box-shadow: 0 -2px 10px rgba(68, 49, 31, 0.08);
-  transform: translateY(0);
+  padding: 14px 20px;
+  box-shadow: 0 -3px 14px rgba(66, 47, 29, 0.1);
+  transform: translate3d(0, 0, 0);
   opacity: 0;
   pointer-events: none;
+  will-change: transform, opacity;
   transition:
-    transform 0.72s var(--ease-paper),
-    opacity 0.35s ease;
+    transform 0.68s var(--ease-paper),
+    opacity 0.32s ease;
+}
+
+.envelope__slip-inner {
+  height: 100%;
+  border: 1px solid var(--paper-border);
+  border-radius: 2px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.envelope__slip-crest {
+  width: 24px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-mid), transparent);
+  margin: 0 auto 2px;
 }
 
 .envelope__slip-greeting {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: clamp(1.05rem, 3vw, 1.3rem);
+  font-size: clamp(1rem, 3vw, 1.25rem);
   color: var(--ink-primary);
-  opacity: 0.85;
+  opacity: 0.88;
 }
 
 .envelope__slip-line {
   height: 2px;
-  width: 78%;
+  width: 82%;
   border-radius: 2px;
-  background: rgba(132, 116, 99, 0.22);
+  background: rgba(124, 108, 90, 0.22);
 }
 
 .envelope__slip-line--short {
-  width: 54%;
+  width: 56%;
 }
 
 .envelope.is-flap-open .envelope__slip {
@@ -337,10 +345,10 @@ body {
 }
 
 .envelope.is-slip-rising .envelope__slip {
-  transform: translateY(-44%);
+  transform: translate3d(0, -48%, 0);
 }
 
-/* Side Inner Triangular Folds */
+/* Side Inner Folds */
 .envelope__side {
   position: absolute;
   inset: 0;
@@ -361,7 +369,7 @@ body {
   filter: drop-shadow(-1px 0 2px rgba(72, 52, 30, 0.08));
 }
 
-/* Bottom Pocket Flap */
+/* Front Bottom Pocket & Refined Serif Address */
 .envelope__pocket {
   position: absolute;
   inset: 0;
@@ -391,16 +399,15 @@ body {
   );
 }
 
-/* Handwritten address nestled on lower pocket */
 .envelope__address {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: clamp(14px, 4.2%, 26px);
+  bottom: clamp(14px, 5%, 28px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1px;
+  gap: 2px;
   z-index: 5;
   text-align: center;
 }
@@ -408,21 +415,25 @@ body {
 .envelope__address-label {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: clamp(0.75rem, 2.2vw, 0.88rem);
-  letter-spacing: 0.14em;
+  font-size: clamp(0.76rem, 2.2vw, 0.88rem);
+  letter-spacing: 0.16em;
   color: var(--ink-muted);
 }
 
 .envelope__address-name {
-  font-family: var(--font-script);
-  font-size: clamp(1.55rem, 5vw, 2.1rem);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.5rem, 4.8vw, 1.95rem);
   font-weight: 500;
-  line-height: 1;
+  line-height: 1.05;
   color: var(--ink-primary);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
 }
 
-/* Top Triangular Flap (3D Unfolding) */
+/* ==========================================================================
+   3D Top Flap with Realistic Spring-Dampened Opening Physics
+   ========================================================================== */
+
 .envelope__flap-pivot {
   position: absolute;
   top: 0;
@@ -432,7 +443,59 @@ body {
   transform-origin: top center;
   transform-style: preserve-3d;
   z-index: 6;
-  transition: transform 0.78s var(--ease-flap);
+  will-change: transform;
+  transform: rotateX(0deg);
+}
+
+.envelope.is-flap-open .envelope__flap-pivot {
+  animation: flap-open-physics 760ms cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.envelope.is-flap-closing .envelope__flap-pivot {
+  animation: flap-close-physics 640ms cubic-bezier(0.32, 0, 0.25, 1) forwards;
+}
+
+.envelope.is-flap-behind .envelope__flap-pivot {
+  z-index: 2;
+}
+
+@keyframes flap-open-physics {
+  0% {
+    transform: rotateX(0deg);
+  }
+  12% {
+    transform: rotateX(15deg);
+  }
+  56% {
+    transform: rotateX(160deg);
+  }
+  80% {
+    transform: rotateX(187deg);
+  }
+  91% {
+    transform: rotateX(178.5deg);
+  }
+  100% {
+    transform: rotateX(180deg);
+  }
+}
+
+@keyframes flap-close-physics {
+  0% {
+    transform: rotateX(180deg);
+  }
+  14% {
+    transform: rotateX(184deg);
+  }
+  72% {
+    transform: rotateX(14deg);
+  }
+  90% {
+    transform: rotateX(-2.5deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
 }
 
 .envelope__flap {
@@ -452,8 +515,13 @@ body {
 }
 
 .envelope__flap-front {
-  background: linear-gradient(180deg, var(--env-flap) 0%, #f4ecde 100%);
-  filter: drop-shadow(0 5px 7px rgba(68, 49, 31, 0.14));
+  background: linear-gradient(180deg, var(--env-flap) 0%, #f3eadc 100%);
+  filter: drop-shadow(0 6px 8px rgba(66, 47, 29, 0.16));
+  transition: filter 0.35s ease;
+}
+
+.envelope.is-flap-open .envelope__flap-front {
+  filter: drop-shadow(0 18px 18px rgba(66, 47, 29, 0.1));
 }
 
 .envelope__flap-front::after {
@@ -463,7 +531,6 @@ body {
   border-top: 1px solid rgba(255, 255, 255, 0.85);
 }
 
-/* Inner patterned face of the top flap revealed as it unfolds */
 .envelope__flap-back {
   transform: rotateY(180deg);
   background-color: var(--lining-bg);
@@ -485,33 +552,25 @@ body {
   box-shadow: inset 0 12px 24px rgba(84, 62, 36, 0.14);
 }
 
-/* Flap open state */
-.envelope.is-flap-open .envelope__flap-pivot {
-  transform: rotateX(180deg);
-}
-
-.envelope.is-flap-behind .envelope__flap-pivot {
-  z-index: 2;
-}
-
 /* ==========================================================================
-   Dimensional Burgundy Wax Seal
+   Gold-Accented Crimson Wax Seal ("J")
    ========================================================================== */
 
 .wax-seal {
   position: absolute;
   left: 50%;
   top: 53%;
-  width: clamp(52px, 14vw, 66px);
-  height: clamp(52px, 14vw, 66px);
+  width: clamp(58px, 15vw, 72px);
+  height: clamp(58px, 15vw, 72px);
   transform: translate(-50%, -50%) scale(1);
   z-index: 9;
   display: grid;
   place-items: center;
   pointer-events: none;
+  will-change: transform, opacity;
   transition:
     transform 0.42s var(--ease-paper),
-    opacity 0.36s ease;
+    opacity 0.34s ease;
 }
 
 .wax-seal__rim {
@@ -519,19 +578,41 @@ body {
   inset: 0;
   border-radius: 52% 48% 51% 49% / 48% 53% 47% 52%;
   background: radial-gradient(
-    circle at 34% 28%,
-    var(--wax-light) 0%,
-    var(--wax-mid) 56%,
-    var(--wax-dark) 100%
+    circle at 32% 26%,
+    var(--wax-bright) 0%,
+    var(--wax-mid) 54%,
+    var(--wax-deep) 100%
   );
+  border: 1px solid rgba(226, 189, 102, 0.45);
   box-shadow:
-    inset 0 2px 4px var(--wax-highlight),
-    inset 0 -3px 6px rgba(42, 6, 10, 0.55),
-    0 5px 12px rgba(56, 22, 18, 0.34),
-    0 2px 4px rgba(56, 22, 18, 0.24);
+    inset 0 2px 5px var(--wax-spec),
+    inset 0 0 0 2px rgba(220, 180, 84, 0.24),
+    inset 0 -4px 7px rgba(38, 3, 8, 0.62),
+    0 6px 14px rgba(56, 16, 16, 0.38),
+    0 2px 4px rgba(56, 16, 16, 0.26);
+  overflow: hidden;
 }
 
-.wax-seal__inner {
+/* Subtle metallic gold glint across the crimson wax on hover */
+.wax-seal__rim::after {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  background: linear-gradient(
+    120deg,
+    transparent 36%,
+    rgba(251, 240, 200, 0.32) 50%,
+    transparent 64%
+  );
+  transform: translateX(-110%);
+  transition: transform 0.75s var(--ease-paper);
+}
+
+.stage[data-state='closed'] .envelope-wrapper:hover .wax-seal__rim::after {
+  transform: translateX(110%);
+}
+
+.wax-seal__ring {
   position: relative;
   width: 74%;
   height: 74%;
@@ -539,141 +620,316 @@ body {
   display: grid;
   place-items: center;
   background: radial-gradient(
-    circle at 65% 70%,
-    var(--wax-light) 0%,
-    var(--wax-mid) 62%,
-    var(--wax-dark) 100%
+    circle at 66% 70%,
+    var(--wax-bright) 0%,
+    var(--wax-mid) 58%,
+    var(--wax-deep) 100%
   );
+  border: 1.5px solid rgba(232, 196, 108, 0.8);
   box-shadow:
-    inset 0 2px 4px rgba(42, 6, 10, 0.5),
-    inset 0 -1px 2px var(--wax-highlight),
-    0 1px 1px rgba(255, 224, 218, 0.2);
+    inset 0 2px 5px rgba(38, 3, 8, 0.56),
+    inset 0 0 0 2.5px rgba(142, 18, 31, 0.7),
+    inset 0 0 0 3.2px rgba(232, 196, 108, 0.32),
+    0 1px 2px rgba(251, 240, 200, 0.28);
 }
 
 .wax-seal__monogram {
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 3.8vw, 1.65rem);
-  font-weight: 600;
-  color: rgba(247, 223, 214, 0.88);
-  text-shadow:
-    0 1px 1px rgba(46, 7, 11, 0.72),
-    0 -0.5px 0 rgba(255, 225, 218, 0.3);
+  font-size: clamp(1.5rem, 4.1vw, 1.9rem);
+  font-weight: 700;
   line-height: 1;
-  transform: translateY(-1px);
+  background: linear-gradient(
+    150deg,
+    var(--gold-light) 0%,
+    var(--gold-mid) 48%,
+    var(--gold-deep) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(42, 4, 9, 0.82));
+  transform: translate(-0.5px, -1px);
 }
 
 .stage[data-state='closed'] .envelope-wrapper:hover .wax-seal {
-  transform: translate(-50%, -50%) scale(1.06);
+  transform: translate(-50%, -50%) scale(1.07);
 }
 
 .envelope.is-unsealed .wax-seal {
-  transform: translate(-50%, -62%) scale(1.22);
+  transform: translate(-50%, -66%) scale(1.2);
   opacity: 0;
+}
+
+/* Gentle tap hint beneath closed envelope */
+.tap-hint {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.08rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  transition: opacity 0.42s ease, transform 0.42s ease;
+  animation: gentle-breathe 3.2s ease-in-out infinite;
+}
+
+@keyframes gentle-breathe {
+  0%, 100% { opacity: 0.62; }
+  50% { opacity: 1; }
+}
+
+.stage:not([data-state='closed']) .tap-hint {
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  animation: none;
 }
 
 /* ==========================================================================
-   Unfolding Letter Sheet
+   Tri-Fold Serif Letter Stage & 3-Panel Unfolding Architecture
    ========================================================================== */
 
-.letter {
-  grid-area: 1 / 1;
-  position: relative;
-  width: min(560px, 100%);
-  max-height: var(--env-h);
-  overflow: hidden;
+.letter-stage {
+  position: fixed;
+  inset: 0;
   z-index: 20;
-  pointer-events: none;
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 5vw, 52px) 16px clamp(32px, 6vw, 56px);
+  gap: 24px;
+  visibility: hidden;
   opacity: 0;
-  transform: translateY(18px) scale(0.76) rotateX(-14deg);
-  transform-origin: center center;
-  transition:
-    transform 0.9s var(--ease-paper),
-    opacity 0.55s var(--ease-paper),
-    max-height 0.95s var(--ease-paper);
+  pointer-events: none;
+  overflow: hidden;
 }
 
-.letter.is-rising {
-  max-height: 1100px;
-  overflow: visible;
-  opacity: 0.92;
-  transform: translateY(-10px) scale(0.9) rotateX(-5deg);
-}
-
-.letter.is-unfolded {
-  max-height: 4000px;
-  overflow: visible;
+.letter-stage.is-active {
+  position: relative;
+  inset: auto;
+  visibility: visible;
   opacity: 1;
   pointer-events: auto;
-  transform: translateY(0) scale(1) rotateX(0deg);
+  overflow: visible;
 }
 
-.letter__sheet {
+.letter {
+  width: min(590px, 100%);
+  perspective: 1450px;
+  opacity: 0;
+  transform: translate3d(0, 44px, 0) scale(0.84);
+  will-change: transform, opacity;
+  transition:
+    transform 0.78s var(--ease-paper),
+    opacity 0.52s var(--ease-paper);
+}
+
+.letter.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.trifold {
   position: relative;
-  background: linear-gradient(180deg, #fffefb 0%, var(--paper-bg) 55%, #fbf6ec 100%);
-  border-radius: 4px;
-  padding: clamp(32px, 6.5vw, 56px) clamp(26px, 6vw, 54px);
-  box-shadow:
-    0 1px 2px rgba(68, 49, 31, 0.08),
-    0 16px 38px -10px rgba(64, 44, 24, 0.18),
-    0 36px 72px -18px rgba(54, 38, 22, 0.22);
-  border: 1px solid rgba(196, 174, 141, 0.34);
+  width: 100%;
+  transform-style: preserve-3d;
+}
+
+.trifold__panel {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+}
+
+/* Panel stacking & hinges */
+.trifold__panel--center {
+  z-index: 2;
+}
+
+.trifold__panel--top {
+  z-index: 4;
+  transform-origin: center bottom;
+  transform: translateZ(1.6px) rotateX(-176deg);
+  will-change: transform;
+  transition: transform 0.84s var(--ease-unfold);
+}
+
+.trifold__panel--bottom {
+  z-index: 3;
+  transform-origin: center top;
+  transform: translateZ(0.8px) rotateX(174deg);
+  will-change: transform;
+  transition: transform 0.88s var(--ease-unfold);
+}
+
+.letter.is-top-open .trifold__panel--top {
+  transform: translateZ(0) rotateX(0deg);
+}
+
+.letter.is-bottom-open .trifold__panel--bottom {
+  transform: translateZ(0) rotateX(0deg);
+}
+
+/* Front & Back Paper Faces */
+.trifold__face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.trifold__front {
+  position: relative;
+  background: var(--paper-mid);
+  border-left: 1px solid rgba(182, 146, 87, 0.32);
+  border-right: 1px solid rgba(182, 146, 87, 0.32);
   overflow: hidden;
 }
 
-/* Delicate inset stationery frame */
-.letter__frame {
-  position: absolute;
-  inset: 12px;
-  border: 1px solid var(--paper-border);
-  border-radius: 2px;
-  pointer-events: none;
+.trifold__panel--top .trifold__front {
+  background: linear-gradient(180deg, var(--paper-top) 0%, var(--paper-mid) 100%);
+  border-top: 1px solid rgba(182, 146, 87, 0.32);
+  border-radius: 4px 4px 0 0;
+  box-shadow:
+    0 -8px 24px -10px rgba(54, 38, 22, 0.14),
+    18px 0 34px -18px rgba(54, 38, 22, 0.18),
+    -18px 0 34px -18px rgba(54, 38, 22, 0.18);
 }
 
-/* Subtle horizontal tri-fold creases that gently fade once opened */
-.letter__crease {
+.trifold__panel--center .trifold__front {
+  box-shadow:
+    18px 0 34px -18px rgba(54, 38, 22, 0.18),
+    -18px 0 34px -18px rgba(54, 38, 22, 0.18);
+}
+
+.trifold__panel--bottom .trifold__front {
+  background: linear-gradient(180deg, var(--paper-mid) 0%, var(--paper-bottom) 100%);
+  border-bottom: 1px solid rgba(182, 146, 87, 0.32);
+  border-radius: 0 0 4px 4px;
+  box-shadow:
+    0 22px 44px -14px rgba(54, 38, 22, 0.24),
+    18px 0 34px -18px rgba(54, 38, 22, 0.18),
+    -18px 0 34px -18px rgba(54, 38, 22, 0.18);
+}
+
+/* Back face of the folded paper visible during the 3D unfold swing */
+.trifold__back {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(180deg);
+  background: linear-gradient(180deg, var(--paper-back-top) 0%, var(--paper-back-bottom) 100%);
+  border: 1px solid rgba(182, 146, 87, 0.34);
+  box-shadow: inset 0 0 28px rgba(112, 86, 52, 0.08);
+}
+
+.trifold__panel--top .trifold__back {
+  border-radius: 0 0 4px 4px;
+}
+
+.trifold__panel--bottom .trifold__back {
+  border-radius: 4px 4px 0 0;
+}
+
+/* Continuous inset stationery border across all 3 panels */
+.trifold__frame {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  pointer-events: none;
+  border-left: 1px solid var(--paper-border);
+  border-right: 1px solid var(--paper-border);
+}
+
+.trifold__frame--top {
+  top: 12px;
+  bottom: 0;
+  border-top: 1px solid var(--paper-border);
+  border-radius: 2px 2px 0 0;
+}
+
+.trifold__frame--center {
+  top: 0;
+  bottom: 0;
+}
+
+.trifold__frame--bottom {
+  top: 0;
+  bottom: 12px;
+  border-bottom: 1px solid var(--paper-border);
+  border-radius: 0 0 2px 2px;
+}
+
+/* Dynamic 3D paper fold crease shading */
+.trifold__crease-shadow {
   position: absolute;
   left: 0;
   right: 0;
-  height: 1px;
+  height: 30px;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.85s ease;
+}
+
+.trifold__crease-shadow--bottom {
+  bottom: 0;
   background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(139, 114, 82, 0.14) 20%,
-    rgba(139, 114, 82, 0.18) 50%,
-    rgba(139, 114, 82, 0.14) 80%,
+    to top,
+    rgba(116, 90, 56, 0.16) 0%,
+    rgba(116, 90, 56, 0.05) 35%,
     transparent 100%
   );
-  box-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);
-  pointer-events: none;
-  opacity: 0.9;
-  transition: opacity 1.1s ease 0.35s;
+  border-bottom: 1px solid rgba(139, 114, 82, 0.16);
 }
 
-.letter__crease--top {
-  top: 33.3%;
+.trifold__crease-shadow--top {
+  top: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(116, 90, 56, 0.14) 0%,
+    rgba(116, 90, 56, 0.04) 38%,
+    transparent 100%
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.72);
 }
 
-.letter__crease--bottom {
-  top: 66.6%;
+.letter.is-settled .trifold__crease-shadow {
+  opacity: 0.36;
 }
 
-.letter.is-unfolded .letter__crease {
-  opacity: 0.38;
-}
-
-.letter__content {
+/* Generous interior cotton-paper padding */
+.trifold__inner {
   position: relative;
   z-index: 2;
+  padding-left: clamp(26px, 6vw, 56px);
+  padding-right: clamp(26px, 6vw, 56px);
 }
+
+.trifold__inner--top {
+  padding-top: clamp(32px, 6vw, 52px);
+  padding-bottom: 18px;
+}
+
+.trifold__inner--center {
+  padding-top: 16px;
+  padding-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.trifold__inner--bottom {
+  padding-top: 18px;
+  padding-bottom: clamp(32px, 6vw, 50px);
+}
+
+/* ==========================================================================
+   Full Legible Serif Letter Typography
+   ========================================================================== */
 
 .letter__ornament {
   display: flex;
   justify-content: center;
   color: var(--paper-accent);
   margin-bottom: 18px;
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.65s var(--ease-paper) 0.12s, transform 0.65s var(--ease-paper) 0.12s;
 }
 
 .letter__greeting {
@@ -682,67 +938,41 @@ body {
   font-weight: 500;
   font-style: italic;
   color: var(--ink-primary);
-  line-height: 1.15;
-  margin-bottom: 22px;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.7s var(--ease-paper) 0.22s, transform 0.7s var(--ease-paper) 0.22s;
+  line-height: 1.16;
+  margin-bottom: 18px;
 }
 
-.letter__body {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  font-size: clamp(0.98rem, 2.4vw, 1.06rem);
-  line-height: 1.82;
+.letter__paragraph {
+  font-family: var(--font-body);
+  font-size: clamp(0.99rem, 2.5vw, 1.07rem);
+  line-height: 1.86;
   color: var(--ink-secondary);
+  letter-spacing: 0.005em;
 }
-
-.letter__body p {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.72s var(--ease-paper), transform 0.72s var(--ease-paper);
-}
-
-.letter__body p:nth-child(1) { transition-delay: 0.32s; }
-.letter__body p:nth-child(2) { transition-delay: 0.44s; }
-.letter__body p:nth-child(3) { transition-delay: 0.56s; }
-.letter__body p:nth-child(4) { transition-delay: 0.68s; }
 
 .letter__closing {
-  margin-top: 30px;
+  margin-top: 28px;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 4px;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.75s var(--ease-paper) 0.8s, transform 0.75s var(--ease-paper) 0.8s;
 }
 
 .letter__signoff {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 1.05rem;
+  font-size: clamp(1.05rem, 2.8vw, 1.16rem);
   color: var(--ink-muted);
 }
 
 .letter__signature {
-  font-family: var(--font-script);
-  font-size: clamp(1.65rem, 4.6vw, 2.05rem);
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.48rem, 4.2vw, 1.8rem);
+  font-weight: 600;
   color: var(--ink-primary);
-  line-height: 1.1;
-}
-
-/* Staggered text reveal once letter unfolds */
-.letter.is-unfolded .letter__ornament,
-.letter.is-unfolded .letter__greeting,
-.letter.is-unfolded .letter__body p,
-.letter.is-unfolded .letter__closing,
-.letter.is-unfolded .reply-section {
-  opacity: 1;
-  transform: translateY(0);
+  letter-spacing: 0.02em;
+  line-height: 1.2;
 }
 
 /* ==========================================================================
@@ -750,12 +980,9 @@ body {
    ========================================================================== */
 
 .reply-section {
-  margin-top: 32px;
-  padding-top: 24px;
+  margin-top: 30px;
+  padding-top: 22px;
   border-top: 1px solid var(--paper-border);
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.75s var(--ease-paper) 0.9s, transform 0.75s var(--ease-paper) 0.9s;
 }
 
 .reply-section__actions {
@@ -767,16 +994,17 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 18px;
+  padding: 10px 20px;
   border-radius: 999px;
-  border: 1px solid rgba(178, 146, 100, 0.42);
-  background: rgba(250, 244, 232, 0.72);
+  border: 1px solid rgba(182, 146, 87, 0.45);
+  background: rgba(250, 244, 232, 0.78);
   color: var(--ink-secondary);
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 1.04rem;
   font-weight: 500;
   letter-spacing: 0.05em;
   cursor: pointer;
+  touch-action: manipulation;
   transition:
     background-color 0.25s ease,
     border-color 0.25s ease,
@@ -786,7 +1014,7 @@ body {
 
 .reply-toggle:hover {
   background: #f5ecdc;
-  border-color: var(--paper-accent);
+  border-color: var(--gold-mid);
   color: var(--ink-primary);
   transform: translateY(-1px);
 }
@@ -800,7 +1028,7 @@ body {
   margin-top: 20px;
   padding: 20px;
   border-radius: 4px;
-  background: rgba(246, 239, 226, 0.56);
+  background: rgba(246, 239, 226, 0.6);
   border: 1px solid var(--paper-border);
   display: flex;
   flex-direction: column;
@@ -820,7 +1048,7 @@ body {
 .reply-form__label {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 0.96rem;
+  font-size: 0.98rem;
   color: var(--ink-muted);
   letter-spacing: 0.04em;
 }
@@ -829,10 +1057,10 @@ body {
 .reply-form__textarea {
   width: 100%;
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   color: var(--ink-primary);
-  background: rgba(255, 253, 248, 0.92);
-  border: 1px solid rgba(178, 146, 100, 0.34);
+  background: rgba(255, 253, 248, 0.94);
+  border: 1px solid rgba(182, 146, 87, 0.36);
   border-radius: 3px;
   padding: 10px 12px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -840,22 +1068,24 @@ body {
 
 .reply-form__input {
   max-width: 240px;
-  font-family: var(--font-script);
-  font-size: 1.35rem;
-  padding: 6px 12px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.24rem;
+  font-weight: 500;
+  padding: 7px 12px;
 }
 
 .reply-form__textarea {
   resize: vertical;
   min-height: 98px;
-  line-height: 1.68;
+  line-height: 1.7;
 }
 
 .reply-form__input:focus,
 .reply-form__textarea:focus {
   outline: none;
   border-color: var(--paper-accent);
-  box-shadow: 0 0 0 3px rgba(178, 146, 100, 0.16);
+  box-shadow: 0 0 0 3px rgba(182, 146, 87, 0.16);
 }
 
 .reply-form__footer {
@@ -870,7 +1100,7 @@ body {
 .reply-form__status {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 0.96rem;
+  font-size: 0.98rem;
   color: var(--ink-muted);
   min-height: 1.2em;
 }
@@ -880,7 +1110,7 @@ body {
 }
 
 .reply-form__status.is-success {
-  color: #4f6b4b;
+  color: #4b6847;
 }
 
 .reply-form__buttons {
@@ -895,9 +1125,10 @@ body {
   background: transparent;
   color: var(--ink-muted);
   font-family: var(--font-display);
-  font-size: 0.96rem;
+  font-size: 1rem;
   padding: 8px 10px;
   cursor: pointer;
+  touch-action: manipulation;
   transition: color 0.2s ease;
 }
 
@@ -908,15 +1139,16 @@ body {
 .reply-submit-btn {
   padding: 9px 18px;
   border-radius: 999px;
-  border: 1px solid var(--wax-dark);
-  background: linear-gradient(180deg, var(--wax-light) 0%, var(--wax-mid) 100%);
-  color: #fdf6f2;
+  border: 1px solid rgba(220, 180, 84, 0.55);
+  background: linear-gradient(180deg, var(--wax-bright) 0%, var(--wax-mid) 100%);
+  color: var(--gold-light);
   font-family: var(--font-display);
-  font-size: 0.98rem;
-  font-weight: 500;
+  font-size: 1.02rem;
+  font-weight: 600;
   letter-spacing: 0.05em;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(92, 17, 24, 0.22);
+  touch-action: manipulation;
+  box-shadow: 0 4px 12px rgba(83, 7, 16, 0.24);
   transition:
     transform 0.2s var(--ease-paper),
     box-shadow 0.2s ease,
@@ -925,7 +1157,7 @@ body {
 
 .reply-submit-btn:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(92, 17, 24, 0.28);
+  box-shadow: 0 6px 16px rgba(83, 7, 16, 0.3);
 }
 
 .reply-submit-btn:disabled {
@@ -943,7 +1175,7 @@ body {
 
 .replies-block__heading {
   font-family: var(--font-display);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -962,14 +1194,15 @@ body {
 .reply-card {
   padding: 16px 18px;
   border-radius: 3px;
-  background: rgba(248, 242, 231, 0.62);
+  background: rgba(248, 242, 231, 0.65);
   border: 1px solid var(--paper-border);
-  border-left: 2px solid var(--paper-accent);
+  border-left: 2px solid var(--gold-mid);
 }
 
 .reply-card__message {
-  font-size: 0.94rem;
-  line-height: 1.7;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.72;
   color: var(--ink-secondary);
   white-space: pre-wrap;
   word-break: break-word;
@@ -984,78 +1217,55 @@ body {
 }
 
 .reply-card__author {
-  font-family: var(--font-script);
-  font-size: 1.35rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.18rem;
+  font-weight: 600;
   color: var(--ink-primary);
-  line-height: 1;
+  line-height: 1.1;
 }
 
 .reply-card__date {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   color: var(--ink-muted);
 }
 
 /* ==========================================================================
-   Bottom Prompt & Fold Button
+   Bottom Fold & Seal Button
    ========================================================================== */
 
 .controls {
-  position: relative;
+  display: flex;
+  justify-content: center;
   min-height: 44px;
-  display: grid;
-  place-items: center;
-  z-index: 25;
-}
-
-.tap-hint {
-  grid-area: 1 / 1;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.05rem;
-  letter-spacing: 0.04em;
-  color: var(--ink-muted);
-  transition: opacity 0.45s ease, transform 0.45s ease;
-  animation: gentle-breathe 3.2s ease-in-out infinite;
-}
-
-@keyframes gentle-breathe {
-  0%, 100% { opacity: 0.62; }
-  50% { opacity: 1; }
-}
-
-.stage[data-state='opening'] .tap-hint,
-.stage[data-state='open'] .tap-hint {
-  opacity: 0;
-  transform: translateY(6px);
-  pointer-events: none;
-  animation: none;
 }
 
 .fold-btn {
-  grid-area: 1 / 1;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 20px;
+  padding: 10px 22px;
   border-radius: 999px;
-  border: 1px solid rgba(154, 128, 94, 0.36);
-  background: rgba(255, 253, 248, 0.78);
+  border: 1px solid rgba(154, 128, 94, 0.38);
+  background: rgba(255, 253, 248, 0.84);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: var(--ink-secondary);
   font-family: var(--font-display);
-  font-size: 0.98rem;
+  font-size: 1.02rem;
   font-weight: 500;
   letter-spacing: 0.06em;
   cursor: pointer;
+  touch-action: manipulation;
   opacity: 0;
-  transform: translateY(10px);
+  transform: translate3d(0, 12px, 0);
   pointer-events: none;
-  box-shadow: 0 6px 18px rgba(68, 49, 31, 0.08);
+  box-shadow: 0 6px 18px rgba(66, 47, 29, 0.08);
   transition:
-    opacity 0.55s var(--ease-paper) 0.5s,
-    transform 0.55s var(--ease-paper) 0.5s,
+    opacity 0.52s var(--ease-paper),
+    transform 0.52s var(--ease-paper),
     background-color 0.25s ease,
     border-color 0.25s ease,
     color 0.25s ease;
@@ -1063,13 +1273,13 @@ body {
 
 .stage[data-state='open'] .fold-btn {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
   pointer-events: auto;
 }
 
 .fold-btn:hover {
-  background: var(--paper-bg);
-  border-color: var(--paper-accent);
+  background: var(--paper-top);
+  border-color: var(--gold-mid);
   color: var(--ink-primary);
   transform: translateY(-1px);
 }
@@ -1080,27 +1290,66 @@ body {
 }
 
 /* ==========================================================================
-   Responsive Refinements
+   Mobile & Small-Screen Polish
    ========================================================================== */
 
-@media (max-width: 520px) {
-  .stage {
+@media (max-width: 560px) {
+  .envelope-wrapper,
+  .envelope {
+    perspective: 920px;
+  }
+
+  .letter {
+    perspective: 1050px;
+  }
+
+  .letter-stage {
+    padding: 20px 14px 36px;
     gap: 20px;
-    padding: 20px 16px 32px;
   }
 
-  .letter__frame {
-    inset: 9px;
+  .trifold__frame {
+    left: 9px;
+    right: 9px;
   }
 
-  .stage[data-state='open'] .envelope-wrapper {
-    transform: translateY(52%) scale(0.88);
-    opacity: 0.26;
+  .trifold__frame--top {
+    top: 9px;
+  }
+
+  .trifold__frame--bottom {
+    bottom: 9px;
+  }
+
+  .trifold__inner {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .trifold__inner--top {
+    padding-top: 28px;
+  }
+
+  .trifold__inner--bottom {
+    padding-bottom: 28px;
+  }
+
+  .reply-form {
+    padding: 16px;
+  }
+
+  .reply-form__input {
+    max-width: 100%;
+  }
+
+  .envelope-stage.is-receded {
+    transform: translate3d(0, 18vh, 0) scale(0.86);
+    opacity: 0.16;
   }
 }
 
 /* ==========================================================================
-   Reduced Motion Preference
+   Reduced Motion Support
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1109,7 +1358,12 @@ body {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.2s !important;
+    transition-duration: 0.22s !important;
     transition-delay: 0ms !important;
+  }
+
+  .trifold__panel--top,
+  .trifold__panel--bottom {
+    transform: rotateX(0deg) !important;
   }
 }

@@ -1,8 +1,10 @@
 (() => {
   const stage = document.getElementById('stage');
+  const envelopeStage = document.querySelector('.envelope-stage');
   const envelopeTrigger = document.getElementById('envelopeTrigger');
   const envelope = document.getElementById('envelope');
   const waxSeal = document.getElementById('waxSeal');
+  const letterStage = document.getElementById('letterStage');
   const letterPaper = document.getElementById('letterPaper');
   const foldBtn = document.getElementById('foldBtn');
   const shimmerLayer = document.getElementById('shimmerLayer');
@@ -32,7 +34,8 @@
   }
 
   function schedule(fn, ms) {
-    const id = window.setTimeout(fn, prefersReducedMotion.matches ? Math.min(ms, 40) : ms);
+    const delay = prefersReducedMotion.matches ? Math.min(ms, 35) : ms;
+    const id = window.setTimeout(fn, delay);
     timers.push(id);
   }
 
@@ -123,7 +126,6 @@
       const data = await res.json();
       renderReplies(data.replies);
     } catch {
-      // Allow retry later if network/backend wasn't ready
       hasLoadedReplies = false;
     }
   }
@@ -215,7 +217,7 @@
   }
 
   // =========================================================================
-  // Envelope Unfolding Choreography
+  // 3D Flap-Opening Physics & Tri-Fold Paper Unfolding Choreography
   // =========================================================================
 
   function spawnSealShimmer() {
@@ -224,18 +226,18 @@
     const rect = waxSeal.getBoundingClientRect();
     const originX = rect.left + rect.width / 2;
     const originY = rect.top + rect.height / 2;
-    const count = 16;
+    const count = 18;
 
     for (let i = 0; i < count; i += 1) {
       const mote = document.createElement('span');
       mote.className = 'shimmer-mote';
 
       const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
-      const distance = 36 + Math.random() * 72;
+      const distance = 36 + Math.random() * 76;
       const dx = Math.cos(angle) * distance;
       const dy = Math.sin(angle) * distance - 18;
-      const size = 3 + Math.random() * 4;
-      const dur = 850 + Math.random() * 450;
+      const size = 3 + Math.random() * 4.2;
+      const dur = 820 + Math.random() * 440;
 
       mote.style.left = `${originX}px`;
       mote.style.top = `${originY}px`;
@@ -257,39 +259,56 @@
     envelopeTrigger.setAttribute('aria-expanded', 'true');
     envelope.style.setProperty('--tilt-x', '0deg');
     envelope.style.setProperty('--tilt-y', '0deg');
+    envelope.classList.remove('is-flap-closing');
 
-    // Quietly log the open & load any existing replies in the background
     logEnvelopeOpen();
     loadReplies();
 
-    // Step 1: Release the wax seal with a subtle warm shimmer
+    // 1. Release gold-accented crimson "J" wax seal with fine gold motes
     envelope.classList.add('is-unsealed');
     spawnSealShimmer();
 
-    // Step 2: Unfold the top flap 180deg
+    // 2. Swing top flap open with smooth 3D spring physics
     schedule(() => {
       envelope.classList.add('is-flap-open');
-    }, 180);
+    }, 140);
 
-    // Step 3: Move opened flap behind pocket and slide the tucked letter up
+    // 3. Move opened flap behind pocket at midpoint & slide folded packet up
     schedule(() => {
       envelope.classList.add('is-flap-behind');
       envelope.classList.add('is-slip-rising');
-    }, 520);
+    }, 450);
 
-    // Step 4: Full letter emerges and expands from inside the envelope
+    // 4. Bring folded tri-fold paper into center stage as envelope gently recedes
     schedule(() => {
-      letterPaper.setAttribute('aria-hidden', 'false');
-      letterPaper.classList.add('is-rising');
-    }, 840);
+      stage.dataset.state = 'unfolding';
+      envelopeStage?.classList.add('is-receded');
+      letterStage.classList.add('is-active');
+      letterStage.setAttribute('aria-hidden', 'false');
 
-    // Step 5: Letter unfolds completely into view
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          letterPaper.classList.add('is-visible');
+        });
+      });
+    }, 820);
+
+    // 5. Unfold Top third panel upward
     schedule(() => {
-      letterPaper.classList.remove('is-rising');
-      letterPaper.classList.add('is-unfolded');
+      letterPaper.classList.add('is-top-open');
+    }, 1060);
+
+    // 6. Unfold Bottom third panel downward
+    schedule(() => {
+      letterPaper.classList.add('is-bottom-open');
+    }, 1340);
+
+    // 7. Settle folds and reveal replay control
+    schedule(() => {
+      letterPaper.classList.add('is-settled');
       state = 'open';
       stage.dataset.state = 'open';
-    }, 1160);
+    }, 2050);
   }
 
   function closeEnvelope() {
@@ -300,32 +319,53 @@
     stage.dataset.state = 'closing';
     envelopeTrigger.setAttribute('aria-expanded', 'false');
 
-    // Step 1: Gently tuck the letter back down
-    letterPaper.classList.remove('is-unfolded');
-    letterPaper.classList.add('is-rising');
+    if (window.scrollY > 12) {
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
+      });
+    }
 
+    // 1. Fold Bottom third panel up first
+    letterPaper.classList.remove('is-settled');
+    letterPaper.classList.remove('is-bottom-open');
+
+    // 2. Fold Top third panel back down over it
     schedule(() => {
-      letterPaper.classList.remove('is-rising');
-      letterPaper.setAttribute('aria-hidden', 'true');
-      envelope.classList.remove('is-slip-rising');
-    }, 360);
+      letterPaper.classList.remove('is-top-open');
+    }, 240);
 
-    // Step 2: Fold the top flap closed
+    // 3. Return folded packet toward the open envelope
+    schedule(() => {
+      letterPaper.classList.remove('is-visible');
+      envelopeStage?.classList.remove('is-receded');
+    }, 840);
+
+    // 4. Tuck slip back inside pocket
+    schedule(() => {
+      letterStage.classList.remove('is-active');
+      letterStage.setAttribute('aria-hidden', 'true');
+      envelope.classList.remove('is-slip-rising');
+    }, 1160);
+
+    // 5. Swing top flap shut with reverse 3D physics
     schedule(() => {
       envelope.classList.remove('is-flap-behind');
       envelope.classList.remove('is-flap-open');
-    }, 680);
+      envelope.classList.add('is-flap-closing');
+    }, 1460);
 
-    // Step 3: Re-apply the wax seal
+    // 6. Re-press the crimson & gold "J" wax seal
     schedule(() => {
+      envelope.classList.remove('is-flap-closing');
       envelope.classList.remove('is-unsealed');
       state = 'closed';
       stage.dataset.state = 'closed';
       envelopeTrigger.focus({ preventScroll: true });
-    }, 1220);
+    }, 2120);
   }
 
-  // Tap / click & keyboard interaction on the envelope
+  // Tap / click & keyboard triggers
   envelopeTrigger.addEventListener('click', openEnvelope);
   envelopeTrigger.addEventListener('keydown', (event) => {
     if (event.key === 'Enter' || event.key === ' ') {
@@ -334,7 +374,6 @@
     }
   });
 
-  // Fold & close button + Escape shortcut
   foldBtn.addEventListener('click', closeEnvelope);
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || state !== 'open') return;
@@ -345,7 +384,7 @@
     closeEnvelope();
   });
 
-  // Subtle tactile tilt while hovering over the resting closed envelope
+  // Gentle tactile tilt on desktop mouse hover while closed
   envelopeTrigger.addEventListener('pointermove', (event) => {
     if (state !== 'closed' || event.pointerType !== 'mouse' || prefersReducedMotion.matches) {
       return;
@@ -355,11 +394,8 @@
     const relX = (event.clientX - rect.left) / rect.width - 0.5;
     const relY = (event.clientY - rect.top) / rect.height - 0.5;
 
-    const tiltY = (relX * 7).toFixed(2);
-    const tiltX = (-relY * 6).toFixed(2);
-
-    envelope.style.setProperty('--tilt-x', `${tiltX}deg`);
-    envelope.style.setProperty('--tilt-y', `${tiltY}deg`);
+    envelope.style.setProperty('--tilt-x', `${(-relY * 6).toFixed(2)}deg`);
+    envelope.style.setProperty('--tilt-y', `${(relX * 7).toFixed(2)}deg`);
   });
 
   envelopeTrigger.addEventListener('pointerleave', () => {

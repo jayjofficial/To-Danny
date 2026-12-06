@@ -8,24 +8,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Subtle ambient desk lighting & grain -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="sunbeam sunbeam--one"></div>
     <div class="sunbeam sunbeam--two"></div>
   </div>
 
-  <main class="stage" id="stage" data-state="closed">
-    <section class="scene" aria-label="Interactive letter for Daniel">
-      <!-- Particle canvas layer for delicate gold dust on seal break -->
-      <div class="shimmer-layer" id="shimmerLayer" aria-hidden="true"></div>
+  <div class="shimmer-layer" id="shimmerLayer" aria-hidden="true"></div>
 
-      <!-- Interactive Envelope Container -->
+  <main class="stage" id="stage" data-state="closed">
+    <!-- Closed & Opening Envelope Layer -->
+    <section class="envelope-stage" aria-label="Sealed envelope for Daniel">
       <div
         class="envelope-wrapper"
         id="envelopeTrigger"
@@ -36,19 +34,21 @@
         aria-label="Tap to open the envelope and read the message for Daniel"
       >
         <div class="envelope" id="envelope">
-          <!-- Back base of the envelope -->
           <div class="envelope__back">
             <div class="envelope__lining" aria-hidden="true"></div>
           </div>
 
-          <!-- Tucked letter slip that slides physically out of the pocket -->
+          <!-- Folded cotton-paper letter packet peeking out of the pocket -->
           <div class="envelope__slip" aria-hidden="true">
-            <span class="envelope__slip-greeting">Dear Daniel,</span>
-            <span class="envelope__slip-line"></span>
-            <span class="envelope__slip-line envelope__slip-line--short"></span>
+            <div class="envelope__slip-inner">
+              <span class="envelope__slip-crest"></span>
+              <span class="envelope__slip-greeting">Dear Daniel,</span>
+              <span class="envelope__slip-line"></span>
+              <span class="envelope__slip-line envelope__slip-line--short"></span>
+            </div>
           </div>
 
-          <!-- Top Flap (folds open 180deg along top edge) -->
+          <!-- Top Triangular Flap with 3D Opening Physics -->
           <div class="envelope__flap-pivot">
             <div class="envelope__flap">
               <div class="envelope__flap-front"></div>
@@ -56,11 +56,11 @@
             </div>
           </div>
 
-          <!-- Left & Right inner side folds -->
+          <!-- Side Folds -->
           <div class="envelope__side envelope__side--left" aria-hidden="true"></div>
           <div class="envelope__side envelope__side--right" aria-hidden="true"></div>
 
-          <!-- Front Bottom Pocket -->
+          <!-- Bottom Pocket -->
           <div class="envelope__pocket" aria-hidden="true">
             <div class="envelope__pocket-fold"></div>
             <div class="envelope__address">
@@ -69,157 +69,179 @@
             </div>
           </div>
 
-          <!-- Dimensional Burgundy Wax Seal -->
+          <!-- Gold-Accented Crimson Wax Seal ("J") -->
           <div class="wax-seal" id="waxSeal" aria-hidden="true">
             <div class="wax-seal__rim"></div>
-            <div class="wax-seal__inner">
-              <span class="wax-seal__monogram">D</span>
+            <div class="wax-seal__ring">
+              <span class="wax-seal__monogram">J</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- The Letter that emerges and unfolds from inside the envelope -->
+      <p class="tap-hint" id="tapHint">Tap the envelope to open</p>
+    </section>
+
+    <!-- Tri-Fold Serif Letter Layer -->
+    <section class="letter-stage" id="letterStage" aria-hidden="true">
       <article
         class="letter"
         id="letterPaper"
-        aria-hidden="true"
         aria-label="A message to Daniel"
       >
-        <div class="letter__sheet">
-          <!-- Decorative inner hairline frame -->
-          <div class="letter__frame" aria-hidden="true"></div>
-
-          <!-- Subtle horizontal paper fold creases that soften as it opens -->
-          <div class="letter__crease letter__crease--top" aria-hidden="true"></div>
-          <div class="letter__crease letter__crease--bottom" aria-hidden="true"></div>
-
-          <div class="letter__content">
-            <div class="letter__ornament" aria-hidden="true">
-              <svg width="36" height="14" viewBox="0 0 36 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 7H12" stroke="currentColor" stroke-width="0.9" stroke-linecap="round"/>
-                <path d="M24 7H35" stroke="currentColor" stroke-width="0.9" stroke-linecap="round"/>
-                <path d="M18 1.8L21.5 7L18 12.2L14.5 7L18 1.8Z" stroke="currentColor" stroke-width="0.9"/>
-                <circle cx="18" cy="7" r="1.4" fill="currentColor"/>
-              </svg>
-            </div>
-
-            <h1 class="letter__greeting">Dear Daniel,</h1>
-
-            <div class="letter__body">
-              <p>
-                I wanted to leave a quiet little note just for you—something you
-                could open whenever you need a reminder of how much your
-                friendship truly means to me.
-              </p>
-              <p>
-                It is rare in life to find a friend who brings both real warmth
-                and steady honesty into every season. Through the ordinary days,
-                the long conversations, the laughter that comes out of nowhere,
-                and the moments when things aren’t so simple, having you in my
-                corner has made all the difference.
-              </p>
-              <p>
-                Thank you for showing up the way you do—for being generous with
-                your time, grounded in who you are, and someone I can always
-                trust completely. You have a way of making the people around you
-                feel genuinely seen and valued, and I hope you never forget how
-                deeply appreciated you are in return.
-              </p>
-              <p>
-                No matter where life takes us next, I’m grateful to walk through
-                it calling you my close and dear friend.
-              </p>
-            </div>
-
-            <footer class="letter__closing">
-              <span class="letter__signoff">With warmth and gratitude,</span>
-              <span class="letter__signature">Always your friend</span>
-            </footer>
-
-            <section class="reply-section" aria-label="Reply to this letter">
-              <div class="reply-section__actions">
-                <button
-                  type="button"
-                  class="reply-toggle"
-                  id="replyToggleBtn"
-                  aria-expanded="false"
-                  aria-controls="replyForm"
-                >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 20h9" />
-                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+        <div class="trifold">
+          <!-- TOP THIRD PANEL (hinged at bottom edge, unfolds upward) -->
+          <div class="trifold__panel trifold__panel--top">
+            <div class="trifold__face trifold__front">
+              <div class="trifold__frame trifold__frame--top" aria-hidden="true"></div>
+              <div class="trifold__inner trifold__inner--top">
+                <div class="letter__ornament" aria-hidden="true">
+                  <svg width="42" height="14" viewBox="0 0 42 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1 7H14" stroke="currentColor" stroke-width="0.9" stroke-linecap="round"/>
+                    <path d="M28 7H41" stroke="currentColor" stroke-width="0.9" stroke-linecap="round"/>
+                    <path d="M21 1.6L24.8 7L21 12.4L17.2 7L21 1.6Z" stroke="currentColor" stroke-width="0.9"/>
+                    <circle cx="21" cy="7" r="1.4" fill="currentColor"/>
                   </svg>
-                  <span>Write a note back</span>
-                </button>
+                </div>
+
+                <h1 class="letter__greeting">Dear Daniel,</h1>
+
+                <p class="letter__paragraph">
+                  I wanted to leave a quiet little note just for you—something you
+                  could open whenever you need a reminder of how much your
+                  friendship truly means to me.
+                </p>
               </div>
+              <div class="trifold__crease-shadow trifold__crease-shadow--bottom" aria-hidden="true"></div>
+            </div>
+            <div class="trifold__face trifold__back" aria-hidden="true"></div>
+          </div>
 
-              <form class="reply-form" id="replyForm" hidden novalidate>
-                <div class="reply-form__field">
-                  <label class="reply-form__label" for="replyAuthor">From</label>
-                  <input
-                    class="reply-form__input"
-                    id="replyAuthor"
-                    name="authorName"
-                    type="text"
-                    value="Daniel"
-                    maxlength="80"
-                    autocomplete="given-name"
-                  />
-                </div>
+          <!-- CENTER THIRD PANEL (anchor panel) -->
+          <div class="trifold__panel trifold__panel--center">
+            <div class="trifold__face trifold__front">
+              <div class="trifold__frame trifold__frame--center" aria-hidden="true"></div>
+              <div class="trifold__crease-shadow trifold__crease-shadow--top" aria-hidden="true"></div>
+              <div class="trifold__inner trifold__inner--center">
+                <p class="letter__paragraph">
+                  It is rare in life to find a friend who brings both real warmth
+                  and steady honesty into every season. Through the ordinary days,
+                  the long conversations, the laughter that comes out of nowhere,
+                  and the moments when things aren’t so simple, having you in my
+                  corner has made all the difference.
+                </p>
+                <p class="letter__paragraph">
+                  Thank you for showing up the way you do—for being generous with
+                  your time, grounded in who you are, and someone I can always
+                  trust completely. You have a way of making the people around you
+                  feel genuinely seen and valued, and I hope you never forget how
+                  deeply appreciated you are in return.
+                </p>
+              </div>
+              <div class="trifold__crease-shadow trifold__crease-shadow--bottom" aria-hidden="true"></div>
+            </div>
+          </div>
 
-                <div class="reply-form__field">
-                  <label class="reply-form__label" for="replyMessage">Your note</label>
-                  <textarea
-                    class="reply-form__textarea"
-                    id="replyMessage"
-                    name="message"
-                    rows="4"
-                    maxlength="2000"
-                    placeholder="Write anything you'd like to leave tucked inside..."
-                    required
-                  ></textarea>
-                </div>
+          <!-- BOTTOM THIRD PANEL (hinged at top edge, unfolds downward) -->
+          <div class="trifold__panel trifold__panel--bottom">
+            <div class="trifold__face trifold__front">
+              <div class="trifold__frame trifold__frame--bottom" aria-hidden="true"></div>
+              <div class="trifold__crease-shadow trifold__crease-shadow--top" aria-hidden="true"></div>
+              <div class="trifold__inner trifold__inner--bottom">
+                <p class="letter__paragraph">
+                  No matter where life takes us next, I’m grateful to walk through
+                  it calling you my close and dear friend.
+                </p>
 
-                <div class="reply-form__footer">
-                  <p class="reply-form__status" id="replyStatus" role="status" aria-live="polite"></p>
-                  <div class="reply-form__buttons">
-                    <button type="button" class="reply-cancel-btn" id="replyCancelBtn">
-                      Cancel
-                    </button>
-                    <button type="submit" class="reply-submit-btn" id="replySubmitBtn">
-                      Seal &amp; send note
+                <footer class="letter__closing">
+                  <span class="letter__signoff">With warmth and gratitude,</span>
+                  <span class="letter__signature">Always your friend, J.</span>
+                </footer>
+
+                <section class="reply-section" aria-label="Reply to this letter">
+                  <div class="reply-section__actions">
+                    <button
+                      type="button"
+                      class="reply-toggle"
+                      id="replyToggleBtn"
+                      aria-expanded="false"
+                      aria-controls="replyForm"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 20h9" />
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                      </svg>
+                      <span>Write a note back</span>
                     </button>
                   </div>
-                </div>
-              </form>
 
-              <div class="replies-block" id="repliesBlock" hidden>
-                <h2 class="replies-block__heading">Notes tucked inside</h2>
-                <ul class="replies-list" id="repliesList"></ul>
+                  <form class="reply-form" id="replyForm" hidden novalidate>
+                    <div class="reply-form__field">
+                      <label class="reply-form__label" for="replyAuthor">From</label>
+                      <input
+                        class="reply-form__input"
+                        id="replyAuthor"
+                        name="authorName"
+                        type="text"
+                        value="Daniel"
+                        maxlength="80"
+                        autocomplete="given-name"
+                      />
+                    </div>
+
+                    <div class="reply-form__field">
+                      <label class="reply-form__label" for="replyMessage">Your note</label>
+                      <textarea
+                        class="reply-form__textarea"
+                        id="replyMessage"
+                        name="message"
+                        rows="4"
+                        maxlength="2000"
+                        placeholder="Write anything you'd like to leave tucked inside..."
+                        required
+                      ></textarea>
+                    </div>
+
+                    <div class="reply-form__footer">
+                      <p class="reply-form__status" id="replyStatus" role="status" aria-live="polite"></p>
+                      <div class="reply-form__buttons">
+                        <button type="button" class="reply-cancel-btn" id="replyCancelBtn">
+                          Cancel
+                        </button>
+                        <button type="submit" class="reply-submit-btn" id="replySubmitBtn">
+                          Seal &amp; send note
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+
+                  <div class="replies-block" id="repliesBlock" hidden>
+                    <h2 class="replies-block__heading">Notes tucked inside</h2>
+                    <ul class="replies-list" id="repliesList"></ul>
+                  </div>
+                </section>
               </div>
-            </section>
+            </div>
+            <div class="trifold__face trifold__back" aria-hidden="true"></div>
           </div>
         </div>
       </article>
-    </section>
 
-    <!-- Gentle prompt when closed / Replay button when open -->
-    <div class="controls">
-      <p class="tap-hint" id="tapHint">Tap the envelope to open</p>
-      <button
-        type="button"
-        class="fold-btn"
-        id="foldBtn"
-        aria-label="Fold the letter and close the envelope"
-      >
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 8l9 6 9-6" />
-          <rect x="3" y="6" width="18" height="12" rx="2" />
-        </svg>
-        <span>Fold &amp; seal again</span>
-      </button>
-    </div>
+      <div class="controls">
+        <button
+          type="button"
+          class="fold-btn"
+          id="foldBtn"
+          aria-label="Fold the letter and close the envelope"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 8l9 6 9-6" />
+            <rect x="3" y="6" width="18" height="12" rx="2" />
+          </svg>
+          <span>Fold &amp; seal again</span>
+        </button>
+      </div>
+    </section>
   </main>
 
   <script src="config.js"></script>
