@@ -3,11 +3,13 @@
    ========================================================================== */
 
 :root {
-  /* Warm daylight desk palette */
-  --desk-top: #f4eee3;
-  --desk-bottom: #e4d8c5;
-  --desk-shadow: rgba(66, 47, 29, 0.16);
-  --desk-shadow-deep: rgba(52, 36, 20, 0.25);
+  /* Warm sunlit walnut study table palette */
+  --wood-highlight: #876040;
+  --wood-mid: #63432b;
+  --wood-deep: #3d2718;
+  --wood-darkest: #24160d;
+  --desk-shadow: rgba(24, 12, 5, 0.42);
+  --desk-shadow-deep: rgba(16, 8, 3, 0.56);
 
   /* Envelope heavy cotton cardstock */
   --env-front: #fbf7ef;
@@ -49,9 +51,10 @@
   --tilt-x: 0deg;
   --tilt-y: 0deg;
 
-  /* Full serif typography */
+  /* Typography */
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-body: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-seal: 'Great Vibes', 'Brush Script MT', cursive;
 
   /* Motion curves */
   --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
@@ -74,58 +77,115 @@ body {
 body {
   font-family: var(--font-body);
   color: var(--ink-primary);
-  background: radial-gradient(circle at 50% 24%, var(--desk-top) 0%, var(--desk-bottom) 100%);
+  background: var(--wood-deep);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
 }
 
 /* ==========================================================================
-   Ambient Desk Lighting & Fine Paper Grain
+   Sunlit Wooden Table Surface & Depth-of-Field Layer
    ========================================================================== */
 
-.ambient-bg {
+.table-bg {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
+  background: var(--wood-darkest);
 }
 
-.ambient-bg::after {
-  content: '';
+.table-surface {
+  position: absolute;
+  inset: -3%;
+  background:
+    radial-gradient(ellipse 80% 72% at 38% 30%, rgba(166, 120, 78, 0.58) 0%, transparent 66%),
+    radial-gradient(ellipse 68% 64% at 62% 54%, rgba(128, 88, 55, 0.44) 0%, transparent 72%),
+    linear-gradient(168deg, var(--wood-highlight) 0%, var(--wood-mid) 44%, var(--wood-deep) 82%, var(--wood-darkest) 100%);
+  transform: scale(1.02);
+  will-change: transform;
+  transition: transform 0.95s var(--ease-paper);
+}
+
+/* Subtle horizontal walnut tabletop planks */
+.table-planks {
   position: absolute;
   inset: 0;
-  opacity: 0.3;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+  opacity: 0.42;
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      rgba(24, 13, 6, 0.42) 0px,
+      rgba(24, 13, 6, 0.42) 1.5px,
+      rgba(255, 224, 184, 0.08) 1.5px,
+      rgba(255, 224, 184, 0.08) 3px,
+      transparent 3px,
+      transparent 168px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 214, 168, 0.05) 0px,
+      transparent 55px,
+      rgba(28, 15, 7, 0.09) 115px,
+      rgba(255, 214, 168, 0.04) 168px
+    );
+}
+
+/* Organic stretched horizontal wood grain fibers */
+.table-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.46;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.14' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 600px 300px;
   mix-blend-mode: multiply;
 }
 
-.sunbeam {
+/* Warm diagonal window sunlight falling across the tabletop */
+.table-sunlight {
   position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
+  inset: 0;
+  background:
+    radial-gradient(ellipse 64% 58% at 24% 18%, rgba(255, 234, 196, 0.24) 0%, rgba(255, 224, 178, 0.07) 48%, transparent 74%),
+    linear-gradient(124deg, rgba(255, 232, 192, 0.12) 0%, transparent 46%, rgba(16, 8, 3, 0.22) 100%);
 }
 
-.sunbeam--one {
-  width: 62vw;
-  height: 62vw;
-  max-width: 720px;
-  max-height: 720px;
-  top: -18%;
-  left: 50%;
-  transform: translateX(-50%);
-  background: radial-gradient(circle, rgba(255, 250, 240, 0.72) 0%, rgba(255, 250, 240, 0) 70%);
+/* Soft natural edge vignette framing the center of the table */
+.table-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 76% 74% at 50% 48%,
+    transparent 42%,
+    rgba(22, 11, 5, 0.34) 80%,
+    rgba(14, 7, 3, 0.58) 100%
+  );
 }
 
-.sunbeam--two {
-  width: 48vw;
-  height: 48vw;
-  max-width: 560px;
-  max-height: 560px;
-  bottom: -20%;
-  right: -10%;
-  background: radial-gradient(circle, rgba(212, 179, 126, 0.24) 0%, rgba(212, 179, 126, 0) 70%);
+/* Depth-of-field veil that fades in as Daniel lifts the letter closer to read */
+.table-depth-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(30, 18, 10, 0.16) 0%,
+    rgba(18, 10, 5, 0.44) 100%
+  );
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  opacity: 0;
+  will-change: opacity;
+  transition: opacity 0.85s var(--ease-paper);
+}
+
+.table-bg.is-lifted .table-surface {
+  transform: scale(0.985);
+}
+
+.table-bg.is-lifted .table-depth-veil {
+  opacity: 1;
 }
 
 /* Gold leaf shimmer burst when wax seal opens */
@@ -189,8 +249,8 @@ body {
 }
 
 .envelope-stage.is-receded {
-  transform: translate3d(0, 14vh, 0) scale(0.9);
-  opacity: 0.22;
+  transform: translate3d(0, 16vh, 0) scale(0.86);
+  opacity: 0.26;
   pointer-events: none;
 }
 
@@ -212,30 +272,62 @@ body {
     0 24px 48px -12px var(--desk-shadow-deep);
 }
 
+/* Grounded contact shadow resting on the wooden table underneath the envelope */
+.envelope__table-shadow {
+  position: absolute;
+  inset: 6px 4px -4px 4px;
+  border-radius: 8px;
+  background: rgba(16, 7, 2, 0.52);
+  filter: blur(10px);
+  transform: translate3d(0, 8px, 0) rotate(-1.8deg) scale(0.985);
+  opacity: 0.78;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition:
+    transform 0.65s var(--ease-paper),
+    opacity 0.65s var(--ease-paper),
+    filter 0.65s var(--ease-paper);
+}
+
+.stage[data-state='closed'] .envelope-wrapper:hover .envelope__table-shadow {
+  transform: translate3d(0, 18px, 0) rotate(-1deg) scale(0.96);
+  opacity: 0.6;
+  filter: blur(16px);
+}
+
+/* As Daniel picks the envelope up off the table, the cast shadow drops and softens */
+.envelope-wrapper.is-picked-up .envelope__table-shadow {
+  transform: translate3d(0, 44px, 0) rotate(0deg) scale(0.88);
+  opacity: 0.34;
+  filter: blur(26px);
+}
+
 .envelope {
   position: relative;
   width: 100%;
   height: 100%;
   perspective: 1200px;
-  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) rotate(-1deg);
-  transition: transform 0.52s var(--ease-paper), box-shadow 0.52s var(--ease-paper);
+  /* Resting flat on the wooden tabletop */
+  transform: translate3d(0, 0, 0) rotateX(calc(9deg + var(--tilt-x))) rotateY(var(--tilt-y)) rotate(-1.8deg) scale(0.96);
+  will-change: transform;
+  transition: transform 0.62s var(--ease-paper), box-shadow 0.62s var(--ease-paper);
   border-radius: 5px;
   box-shadow:
-    0 2px 4px rgba(66, 47, 29, 0.08),
-    0 18px 36px -10px var(--desk-shadow),
-    0 34px 64px -18px var(--desk-shadow-deep);
+    0 1px 2px rgba(24, 11, 4, 0.38),
+    0 6px 14px -4px var(--desk-shadow),
+    0 14px 28px -10px var(--desk-shadow-deep);
 }
 
 .stage[data-state='closed'] .envelope-wrapper:hover .envelope {
-  transform: translateY(-6px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) rotate(-0.35deg);
+  transform: translate3d(0, -8px, 0) rotateX(calc(4deg + var(--tilt-x))) rotateY(var(--tilt-y)) rotate(-0.8deg) scale(0.99);
   box-shadow:
-    0 4px 8px rgba(66, 47, 29, 0.08),
-    0 26px 48px -10px var(--desk-shadow),
-    0 46px 76px -18px var(--desk-shadow-deep);
+    0 4px 10px rgba(24, 11, 4, 0.28),
+    0 22px 42px -10px var(--desk-shadow),
+    0 38px 66px -16px var(--desk-shadow-deep);
 }
 
 .stage[data-state='closed'] .envelope-wrapper:active .envelope {
-  transform: translateY(-1px) scale(0.988);
+  transform: translate3d(0, -3px, 0) rotateX(6deg) rotate(-1.2deg) scale(0.975);
 }
 
 .stage:not([data-state='closed']) .envelope-wrapper {
@@ -243,8 +335,13 @@ body {
   pointer-events: none;
 }
 
-.stage:not([data-state='closed']) .envelope {
-  transform: rotate(0deg);
+/* Physically picked up off the table closer to the reader */
+.envelope-wrapper.is-picked-up .envelope {
+  transform: translate3d(0, -14px, 0) rotateX(0deg) rotateY(0deg) rotate(0deg) scale(1.04);
+  box-shadow:
+    0 10px 20px rgba(18, 9, 3, 0.26),
+    0 34px 62px -12px rgba(14, 7, 3, 0.44),
+    0 56px 90px -20px rgba(10, 5, 2, 0.48);
 }
 
 /* Back Plate & Patterned Antique Lining */
@@ -634,10 +731,11 @@ body {
 }
 
 .wax-seal__monogram {
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 4.1vw, 1.9rem);
-  font-weight: 700;
+  font-family: var(--font-seal);
+  font-size: clamp(1.95rem, 5.2vw, 2.45rem);
+  font-weight: 400;
   line-height: 1;
+  padding: 0 4px;
   background: linear-gradient(
     150deg,
     var(--gold-light) 0%,
@@ -647,8 +745,8 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 1px 1px rgba(42, 4, 9, 0.82));
-  transform: translate(-0.5px, -1px);
+  filter: drop-shadow(0 1px 1px rgba(42, 4, 9, 0.85));
+  transform: translate(-1px, 2px);
 }
 
 .stage[data-state='closed'] .envelope-wrapper:hover .wax-seal {
@@ -660,13 +758,14 @@ body {
   opacity: 0;
 }
 
-/* Gentle tap hint beneath closed envelope */
+/* Gentle tap hint beneath the envelope on the wooden table */
 .tap-hint {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 1.08rem;
-  letter-spacing: 0.04em;
-  color: var(--ink-muted);
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  color: rgba(250, 240, 222, 0.9);
+  text-shadow: 0 2px 8px rgba(18, 9, 3, 0.65);
   transition: opacity 0.42s ease, transform 0.42s ease;
   animation: gentle-breathe 3.2s ease-in-out infinite;
 }
@@ -718,16 +817,17 @@ body {
   width: min(590px, 100%);
   perspective: 1450px;
   opacity: 0;
-  transform: translate3d(0, 44px, 0) scale(0.84);
+  /* Starts lower and slightly angled as it is lifted up from the table */
+  transform: translate3d(0, 62px, 0) rotateX(8deg) scale(0.84);
   will-change: transform, opacity;
   transition:
-    transform 0.78s var(--ease-paper),
-    opacity 0.52s var(--ease-paper);
+    transform 0.82s var(--ease-paper),
+    opacity 0.54s var(--ease-paper);
 }
 
 .letter.is-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
 }
 
 .trifold {
@@ -976,263 +1076,6 @@ body {
 }
 
 /* ==========================================================================
-   Inline Reply Section & Saved Notes
-   ========================================================================== */
-
-.reply-section {
-  margin-top: 30px;
-  padding-top: 22px;
-  border-top: 1px solid var(--paper-border);
-}
-
-.reply-section__actions {
-  display: flex;
-  justify-content: center;
-}
-
-.reply-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 20px;
-  border-radius: 999px;
-  border: 1px solid rgba(182, 146, 87, 0.45);
-  background: rgba(250, 244, 232, 0.78);
-  color: var(--ink-secondary);
-  font-family: var(--font-display);
-  font-size: 1.04rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition:
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    color 0.25s ease,
-    transform 0.25s var(--ease-paper);
-}
-
-.reply-toggle:hover {
-  background: #f5ecdc;
-  border-color: var(--gold-mid);
-  color: var(--ink-primary);
-  transform: translateY(-1px);
-}
-
-.reply-toggle:focus-visible {
-  outline: 2px solid var(--paper-accent);
-  outline-offset: 3px;
-}
-
-.reply-form {
-  margin-top: 20px;
-  padding: 20px;
-  border-radius: 4px;
-  background: rgba(246, 239, 226, 0.6);
-  border: 1px solid var(--paper-border);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.reply-form[hidden] {
-  display: none;
-}
-
-.reply-form__field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.reply-form__label {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 0.98rem;
-  color: var(--ink-muted);
-  letter-spacing: 0.04em;
-}
-
-.reply-form__input,
-.reply-form__textarea {
-  width: 100%;
-  font-family: var(--font-body);
-  font-size: 0.96rem;
-  color: var(--ink-primary);
-  background: rgba(255, 253, 248, 0.94);
-  border: 1px solid rgba(182, 146, 87, 0.36);
-  border-radius: 3px;
-  padding: 10px 12px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.reply-form__input {
-  max-width: 240px;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.24rem;
-  font-weight: 500;
-  padding: 7px 12px;
-}
-
-.reply-form__textarea {
-  resize: vertical;
-  min-height: 98px;
-  line-height: 1.7;
-}
-
-.reply-form__input:focus,
-.reply-form__textarea:focus {
-  outline: none;
-  border-color: var(--paper-accent);
-  box-shadow: 0 0 0 3px rgba(182, 146, 87, 0.16);
-}
-
-.reply-form__footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 2px;
-}
-
-.reply-form__status {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 0.98rem;
-  color: var(--ink-muted);
-  min-height: 1.2em;
-}
-
-.reply-form__status.is-error {
-  color: var(--wax-mid);
-}
-
-.reply-form__status.is-success {
-  color: #4b6847;
-}
-
-.reply-form__buttons {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-left: auto;
-}
-
-.reply-cancel-btn {
-  border: none;
-  background: transparent;
-  color: var(--ink-muted);
-  font-family: var(--font-display);
-  font-size: 1rem;
-  padding: 8px 10px;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: color 0.2s ease;
-}
-
-.reply-cancel-btn:hover {
-  color: var(--ink-primary);
-}
-
-.reply-submit-btn {
-  padding: 9px 18px;
-  border-radius: 999px;
-  border: 1px solid rgba(220, 180, 84, 0.55);
-  background: linear-gradient(180deg, var(--wax-bright) 0%, var(--wax-mid) 100%);
-  color: var(--gold-light);
-  font-family: var(--font-display);
-  font-size: 1.02rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  cursor: pointer;
-  touch-action: manipulation;
-  box-shadow: 0 4px 12px rgba(83, 7, 16, 0.24);
-  transition:
-    transform 0.2s var(--ease-paper),
-    box-shadow 0.2s ease,
-    opacity 0.2s ease;
-}
-
-.reply-submit-btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(83, 7, 16, 0.3);
-}
-
-.reply-submit-btn:disabled {
-  opacity: 0.65;
-  cursor: wait;
-}
-
-.replies-block {
-  margin-top: 24px;
-}
-
-.replies-block[hidden] {
-  display: none;
-}
-
-.replies-block__heading {
-  font-family: var(--font-display);
-  font-size: 0.9rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-  margin-bottom: 12px;
-  text-align: center;
-}
-
-.replies-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.reply-card {
-  padding: 16px 18px;
-  border-radius: 3px;
-  background: rgba(248, 242, 231, 0.65);
-  border: 1px solid var(--paper-border);
-  border-left: 2px solid var(--gold-mid);
-}
-
-.reply-card__message {
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  line-height: 1.72;
-  color: var(--ink-secondary);
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
-.reply-card__meta {
-  margin-top: 10px;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.reply-card__author {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.18rem;
-  font-weight: 600;
-  color: var(--ink-primary);
-  line-height: 1.1;
-}
-
-.reply-card__date {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 0.88rem;
-  color: var(--ink-muted);
-}
-
-/* ==========================================================================
    Bottom Fold & Seal Button
    ========================================================================== */
 
@@ -1248,21 +1091,21 @@ body {
   gap: 8px;
   padding: 10px 22px;
   border-radius: 999px;
-  border: 1px solid rgba(154, 128, 94, 0.38);
-  background: rgba(255, 253, 248, 0.84);
+  border: 1px solid rgba(226, 196, 134, 0.52);
+  background: rgba(255, 250, 240, 0.92);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  color: var(--ink-secondary);
+  color: var(--ink-primary);
   font-family: var(--font-display);
-  font-size: 1.02rem;
+  font-size: 1.04rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   cursor: pointer;
   touch-action: manipulation;
   opacity: 0;
   transform: translate3d(0, 12px, 0);
   pointer-events: none;
-  box-shadow: 0 6px 18px rgba(66, 47, 29, 0.08);
+  box-shadow: 0 10px 26px rgba(18, 9, 3, 0.36);
   transition:
     opacity 0.52s var(--ease-paper),
     transform 0.52s var(--ease-paper),
@@ -1294,6 +1137,11 @@ body {
    ========================================================================== */
 
 @media (max-width: 560px) {
+  .table-depth-veil {
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+
   .envelope-wrapper,
   .envelope {
     perspective: 920px;
@@ -1332,14 +1180,6 @@ body {
 
   .trifold__inner--bottom {
     padding-bottom: 28px;
-  }
-
-  .reply-form {
-    padding: 16px;
-  }
-
-  .reply-form__input {
-    max-width: 100%;
   }
 
   .envelope-stage.is-receded {

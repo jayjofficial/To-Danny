@@ -8,15 +8,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="sunbeam sunbeam--one"></div>
-    <div class="sunbeam sunbeam--two"></div>
+  <div class="table-bg" id="tableBg" aria-hidden="true">
+    <div class="table-surface">
+      <div class="table-planks"></div>
+      <div class="table-grain"></div>
+      <div class="table-sunlight"></div>
+      <div class="table-vignette"></div>
+    </div>
+    <div class="table-depth-veil"></div>
   </div>
 
   <div class="shimmer-layer" id="shimmerLayer" aria-hidden="true"></div>
@@ -33,6 +38,7 @@
         aria-controls="letterPaper"
         aria-label="Tap to open the envelope and read the message for Daniel"
       >
+        <div class="envelope__table-shadow" aria-hidden="true"></div>
         <div class="envelope" id="envelope">
           <div class="envelope__back">
             <div class="envelope__lining" aria-hidden="true"></div>
@@ -79,7 +85,7 @@
         </div>
       </div>
 
-      <p class="tap-hint" id="tapHint">Tap the envelope to open</p>
+      <p class="tap-hint" id="tapHint">Tap to pick up &amp; open</p>
     </section>
 
     <!-- Tri-Fold Serif Letter Layer -->
@@ -157,69 +163,6 @@
                   <span class="letter__signoff">With warmth and gratitude,</span>
                   <span class="letter__signature">Always your friend, J.</span>
                 </footer>
-
-                <section class="reply-section" aria-label="Reply to this letter">
-                  <div class="reply-section__actions">
-                    <button
-                      type="button"
-                      class="reply-toggle"
-                      id="replyToggleBtn"
-                      aria-expanded="false"
-                      aria-controls="replyForm"
-                    >
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 20h9" />
-                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
-                      </svg>
-                      <span>Write a note back</span>
-                    </button>
-                  </div>
-
-                  <form class="reply-form" id="replyForm" hidden novalidate>
-                    <div class="reply-form__field">
-                      <label class="reply-form__label" for="replyAuthor">From</label>
-                      <input
-                        class="reply-form__input"
-                        id="replyAuthor"
-                        name="authorName"
-                        type="text"
-                        value="Daniel"
-                        maxlength="80"
-                        autocomplete="given-name"
-                      />
-                    </div>
-
-                    <div class="reply-form__field">
-                      <label class="reply-form__label" for="replyMessage">Your note</label>
-                      <textarea
-                        class="reply-form__textarea"
-                        id="replyMessage"
-                        name="message"
-                        rows="4"
-                        maxlength="2000"
-                        placeholder="Write anything you'd like to leave tucked inside..."
-                        required
-                      ></textarea>
-                    </div>
-
-                    <div class="reply-form__footer">
-                      <p class="reply-form__status" id="replyStatus" role="status" aria-live="polite"></p>
-                      <div class="reply-form__buttons">
-                        <button type="button" class="reply-cancel-btn" id="replyCancelBtn">
-                          Cancel
-                        </button>
-                        <button type="submit" class="reply-submit-btn" id="replySubmitBtn">
-                          Seal &amp; send note
-                        </button>
-                      </div>
-                    </div>
-                  </form>
-
-                  <div class="replies-block" id="repliesBlock" hidden>
-                    <h2 class="replies-block__heading">Notes tucked inside</h2>
-                    <ul class="replies-list" id="repliesList"></ul>
-                  </div>
-                </section>
               </div>
             </div>
             <div class="trifold__face trifold__back" aria-hidden="true"></div>
@@ -238,7 +181,7 @@
             <path d="M3 8l9 6 9-6" />
             <rect x="3" y="6" width="18" height="12" rx="2" />
           </svg>
-          <span>Fold &amp; seal again</span>
+          <span>Fold &amp; set back down</span>
         </button>
       </div>
     </section>

@@ -1,5 +1,6 @@
 (() => {
   const stage = document.getElementById('stage');
+  const tableBg = document.getElementById('tableBg');
   const envelopeStage = document.querySelector('.envelope-stage');
   const envelopeTrigger = document.getElementById('envelopeTrigger');
   const envelope = document.getElementById('envelope');
@@ -9,24 +10,12 @@
   const foldBtn = document.getElementById('foldBtn');
   const shimmerLayer = document.getElementById('shimmerLayer');
 
-  // Reply elements
-  const replyToggleBtn = document.getElementById('replyToggleBtn');
-  const replyForm = document.getElementById('replyForm');
-  const replyAuthor = document.getElementById('replyAuthor');
-  const replyMessage = document.getElementById('replyMessage');
-  const replyCancelBtn = document.getElementById('replyCancelBtn');
-  const replySubmitBtn = document.getElementById('replySubmitBtn');
-  const replyStatus = document.getElementById('replyStatus');
-  const repliesBlock = document.getElementById('repliesBlock');
-  const repliesList = document.getElementById('repliesList');
-
   const apiBaseUrl = (window.LETTER_CONFIG?.apiBaseUrl || '').replace(/\/+$/, '');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   let timers = [];
   let state = 'closed'; // 'closed' | 'opening' | 'open' | 'closing'
   let hasLoggedOpen = false;
-  let hasLoadedReplies = false;
 
   function clearTimers() {
     timers.forEach((id) => window.clearTimeout(id));
@@ -38,10 +27,6 @@
     const id = window.setTimeout(fn, delay);
     timers.push(id);
   }
-
-  // =========================================================================
-  // Open Tracking & Replies
-  // =========================================================================
 
   function logEnvelopeOpen() {
     if (hasLoggedOpen || !apiBaseUrl) return;
@@ -58,167 +43,6 @@
       // Silently ignore network errors
     });
   }
-
-  function formatReplyDate(timestamp) {
-    try {
-      return new Intl.DateTimeFormat(undefined, {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric',
-      }).format(new Date(timestamp));
-    } catch {
-      return '';
-    }
-  }
-
-  function createReplyCard(reply) {
-    const item = document.createElement('li');
-    item.className = 'reply-card';
-
-    const msg = document.createElement('p');
-    msg.className = 'reply-card__message';
-    msg.textContent = reply.message;
-
-    const meta = document.createElement('div');
-    meta.className = 'reply-card__meta';
-
-    const author = document.createElement('span');
-    author.className = 'reply-card__author';
-    author.textContent = `— ${reply.authorName || 'Daniel'}`;
-
-    const date = document.createElement('time');
-    date.className = 'reply-card__date';
-    if (reply.createdAt) {
-      date.dateTime = new Date(reply.createdAt).toISOString();
-      date.textContent = formatReplyDate(reply.createdAt);
-    }
-
-    meta.append(author, date);
-    item.append(msg, meta);
-    return item;
-  }
-
-  function renderReplies(replies) {
-    if (!repliesBlock || !repliesList) return;
-    repliesList.innerHTML = '';
-
-    if (!Array.isArray(replies) || replies.length === 0) {
-      repliesBlock.hidden = true;
-      return;
-    }
-
-    replies.forEach((reply) => {
-      repliesList.appendChild(createReplyCard(reply));
-    });
-    repliesBlock.hidden = false;
-  }
-
-  async function loadReplies() {
-    if (hasLoadedReplies || !apiBaseUrl) return;
-    hasLoadedReplies = true;
-
-    try {
-      const res = await fetch(`${apiBaseUrl}/api/replies`, {
-        method: 'GET',
-        headers: { Accept: 'application/json' },
-      });
-      if (!res.ok) return;
-      const data = await res.json();
-      renderReplies(data.replies);
-    } catch {
-      hasLoadedReplies = false;
-    }
-  }
-
-  function setReplyStatus(text, tone = '') {
-    if (!replyStatus) return;
-    replyStatus.textContent = text;
-    replyStatus.classList.remove('is-error', 'is-success');
-    if (tone) {
-      replyStatus.classList.add(tone);
-    }
-  }
-
-  function setReplyFormVisible(visible) {
-    if (!replyForm || !replyToggleBtn) return;
-    replyForm.hidden = !visible;
-    replyToggleBtn.setAttribute('aria-expanded', String(visible));
-    if (visible) {
-      setReplyStatus('');
-      replyMessage?.focus();
-    }
-  }
-
-  if (replyToggleBtn && replyForm) {
-    replyToggleBtn.addEventListener('click', () => {
-      setReplyFormVisible(replyForm.hidden);
-    });
-  }
-
-  if (replyCancelBtn) {
-    replyCancelBtn.addEventListener('click', () => {
-      setReplyFormVisible(false);
-    });
-  }
-
-  if (replyForm) {
-    replyForm.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      if (!apiBaseUrl) {
-        setReplyStatus('Unable to send right now — please try again later.', 'is-error');
-        return;
-      }
-
-      const message = (replyMessage?.value || '').trim();
-      const authorName = (replyAuthor?.value || 'Daniel').trim() || 'Daniel';
-
-      if (!message) {
-        setReplyStatus('Please write a short note before sending.', 'is-error');
-        replyMessage?.focus();
-        return;
-      }
-
-      if (replySubmitBtn) replySubmitBtn.disabled = true;
-      setReplyStatus('Sending your note...');
-
-      try {
-        const res = await fetch(`${apiBaseUrl}/api/replies`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ authorName, message }),
-        });
-
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          throw new Error(data.error || 'Could not save your note right now.');
-        }
-
-        if (data.reply && repliesList && repliesBlock) {
-          repliesList.appendChild(createReplyCard(data.reply));
-          repliesBlock.hidden = false;
-        }
-
-        if (replyMessage) replyMessage.value = '';
-        setReplyStatus('Your note has been tucked away safely.', 'is-success');
-
-        window.setTimeout(() => {
-          setReplyFormVisible(false);
-        }, 1400);
-      } catch (err) {
-        const msg =
-          err instanceof Error && err.message !== 'Failed to fetch'
-            ? err.message
-            : 'Could not reach the letterbox right now — please try again in a moment.';
-        setReplyStatus(msg, 'is-error');
-      } finally {
-        if (replySubmitBtn) replySubmitBtn.disabled = false;
-      }
-    });
-  }
-
-  // =========================================================================
-  // 3D Flap-Opening Physics & Tri-Fold Paper Unfolding Choreography
-  // =========================================================================
 
   function spawnSealShimmer() {
     if (prefersReducedMotion.matches || !waxSeal || !shimmerLayer) return;
@@ -262,24 +86,29 @@
     envelope.classList.remove('is-flap-closing');
 
     logEnvelopeOpen();
-    loadReplies();
 
-    // 1. Release gold-accented crimson "J" wax seal with fine gold motes
-    envelope.classList.add('is-unsealed');
-    spawnSealShimmer();
+    // 1. Pick the envelope up off the wooden table closer to the reader
+    envelopeTrigger.classList.add('is-picked-up');
+    tableBg?.classList.add('is-lifted');
 
-    // 2. Swing top flap open with smooth 3D spring physics
+    // 2. Release gold-accented crimson "J" wax seal once lifted in hand
+    schedule(() => {
+      envelope.classList.add('is-unsealed');
+      spawnSealShimmer();
+    }, 260);
+
+    // 3. Swing top flap open with smooth 3D spring physics
     schedule(() => {
       envelope.classList.add('is-flap-open');
-    }, 140);
+    }, 400);
 
-    // 3. Move opened flap behind pocket at midpoint & slide folded packet up
+    // 4. Move opened flap behind pocket at midpoint & slide folded packet up
     schedule(() => {
       envelope.classList.add('is-flap-behind');
       envelope.classList.add('is-slip-rising');
-    }, 450);
+    }, 710);
 
-    // 4. Bring folded tri-fold paper into center stage as envelope gently recedes
+    // 5. Bring folded tri-fold paper into reading position as envelope gently recedes
     schedule(() => {
       stage.dataset.state = 'unfolding';
       envelopeStage?.classList.add('is-receded');
@@ -291,30 +120,29 @@
           letterPaper.classList.add('is-visible');
         });
       });
-    }, 820);
-
-    // 5. Unfold Top third panel upward
-    schedule(() => {
-      letterPaper.classList.add('is-top-open');
     }, 1060);
 
-    // 6. Unfold Bottom third panel downward
+    // 6. Unfold Top third panel upward
+    schedule(() => {
+      letterPaper.classList.add('is-top-open');
+    }, 1300);
+
+    // 7. Unfold Bottom third panel downward
     schedule(() => {
       letterPaper.classList.add('is-bottom-open');
-    }, 1340);
+    }, 1580);
 
-    // 7. Settle folds and reveal replay control
+    // 8. Settle folds and reveal replay control
     schedule(() => {
       letterPaper.classList.add('is-settled');
       state = 'open';
       stage.dataset.state = 'open';
-    }, 2050);
+    }, 2280);
   }
 
   function closeEnvelope() {
     if (state !== 'open') return;
     clearTimers();
-    setReplyFormVisible(false);
     state = 'closing';
     stage.dataset.state = 'closing';
     envelopeTrigger.setAttribute('aria-expanded', 'false');
@@ -355,14 +183,20 @@
       envelope.classList.add('is-flap-closing');
     }, 1460);
 
-    // 6. Re-press the crimson & gold "J" wax seal
+    // 6. Re-press the crimson & gold "J" wax seal while still held up
     schedule(() => {
       envelope.classList.remove('is-flap-closing');
       envelope.classList.remove('is-unsealed');
+    }, 2060);
+
+    // 7. Gently set the sealed envelope back down onto the wooden table
+    schedule(() => {
+      envelopeTrigger.classList.remove('is-picked-up');
+      tableBg?.classList.remove('is-lifted');
       state = 'closed';
       stage.dataset.state = 'closed';
       envelopeTrigger.focus({ preventScroll: true });
-    }, 2120);
+    }, 2380);
   }
 
   // Tap / click & keyboard triggers
@@ -376,12 +210,9 @@
 
   foldBtn.addEventListener('click', closeEnvelope);
   document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || state !== 'open') return;
-    if (replyForm && !replyForm.hidden) {
-      setReplyFormVisible(false);
-      return;
+    if (event.key === 'Escape' && state === 'open') {
+      closeEnvelope();
     }
-    closeEnvelope();
   });
 
   // Gentle tactile tilt on desktop mouse hover while closed
